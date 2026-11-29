@@ -1,8 +1,9 @@
 # JayMikee
 
-Landing page for gospel artist JayMikee. Single static page, no build step.
+Landing page for gospel artist JayMikee. Static site, no build step. Light theme with a 3D vinyl (Three.js from cdnjs) that follows you down the page.
 
 - `index.html`: markup, styles and script in one file
+- `privacy.html`, `terms.html`: draft legal pages
 - `img/`: photos used on the page
 
 Open `index.html` in a browser to preview.
@@ -11,6 +12,7 @@ Open `index.html` in a browser to preview.
 
 - Release date, cover art and streaming links (marked `PLACEHOLDER` in the HTML)
 - Artist biography and milestones (draft copy)
-- Social links and brand icons in the footer (generic glyphs for now)
+- Instagram, Spotify and Apple Music links in the footer (YouTube is real)
 - Booking email and a real form endpoint (the form validates but does not send)
+- Privacy policy and terms: have a legal adviser review them, and confirm the contact email, retention period and governing law
 - Confirm permission to use the photos

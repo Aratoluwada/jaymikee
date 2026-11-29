@@ -3,314 +3,282 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JayMikee</title>
+<title>JayMikee 3D</title>
 <meta name="description" content="Official website of JayMikee, Nigerian gospel artist and creative storyteller.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
 <style>
-/* Layout concept: a cinematic full-bleed hero (name set huge over a darkened studio portrait, text lower-left, subject right),
-   fading into dark release and video bands; warm ivory editorial bands for story, catalogue and booking. Left-aligned throughout. */
+/* Layout concept: light, flat, sharp-cornered. A giant name banner, a studio portrait standing like a record sleeve with a
+   3D vinyl sliding out from behind it. The vinyl is one WebGL object that travels down the page with the scroll and lands
+   beside the release. Music is a ruled list, not cards. No gradients, shadows, glass or hover motion. */
 :root {
-  --charcoal: #171717;
-  --black: #0D0D0D;
-  --ivory: #F5F0E8;
-  --ivory-2: #ECE5D8;
-  --gold: #A77B52;
-  --gold-ink: #7A5330;      /* gold for small text on ivory */
-  --gold-light: #CBA173;    /* gold for small text on dark */
-  --grey-on-light: #6B665F;
-  --grey-on-dark: #A8A29A;
-  --white: #FFFFFF;
-  --line-dark: rgba(255,255,255,.14);
-  --line-light: rgba(23,23,23,.16);
-  --display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
-  --sans: "DM Sans", "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  color-scheme: dark;
+  --paper: #E9E7E2;
+  --paper-2: #DEDBD3;
+  --field: #F4F3EF;
+  --ink: #131313;
+  --ink-2: #4B4944;
+  --dim: #7A776F;
+  --line: rgba(19,19,19,.28);
+  --gold: #B8812A;
+  --gold-ink: #7E520F;
+  --err: #9B2C1F;
+  --ok: #2F5D3A;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--charcoal); color: var(--white);
-  font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.65 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+#gl { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+header, main, footer { position: relative; z-index: 1; }
 img { display: block; max-width: 100%; }
-a { color: inherit; }
-:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
-
-.wrap {
-  width: 100%; max-width: 1240px; margin-inline: auto;
-  padding-left: max(20px, env(safe-area-inset-left, 0px));
-  padding-right: max(20px, env(safe-area-inset-right, 0px));
-}
-.band { padding-block: clamp(4.5rem, 9vw, 8rem); }
-.band-dark { background: var(--charcoal); color: var(--white); }
-.band-black { background: var(--black); color: var(--white); }
-.band-ivory { background: var(--ivory); color: var(--charcoal); }
-.band-ivory-2 { background: var(--ivory-2); color: var(--charcoal); }
-
-h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; line-height: 1.02; }
-h2 { font-size: clamp(2.6rem, 6vw, 4.75rem); letter-spacing: -.01em; }
-h3 { font-size: 1.6rem; line-height: 1.15; }
-p { margin: 0; max-width: 56ch; }
-.label { font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; font-weight: 500; }
-.on-dark .label, .band-dark .label, .band-black .label { color: var(--gold-light); }
-.band-ivory .label, .band-ivory-2 .label { color: var(--gold-ink); }
-.muted-dark { color: var(--grey-on-dark); }
-.muted-light { color: var(--grey-on-light); }
+a { color: inherit; text-underline-offset: 4px; }
+a:hover { text-decoration-thickness: 3px; }
+:focus-visible { outline: 3px solid var(--gold-ink); outline-offset: 3px; }
+p { margin: 0; }
+section[id] { scroll-margin-top: 72px; }
+.wrap { width: 100%; max-width: 1240px; margin-inline: auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+.section { padding-block: clamp(4.5rem, 10vw, 9rem); }
+.band { background: var(--paper-2); }
+h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; }
+h2 { font-weight: 700; font-size: clamp(2.5rem, 5.8vw, 4.9rem); letter-spacing: -.035em; line-height: .98; }
+.label { font-size: .8rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+.muted { color: var(--ink-2); }
 
 /* buttons */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
-  min-height: 52px; padding: 0 1.7rem; font: 500 .84rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
-  text-decoration: none; border: 1px solid transparent; border-radius: 2px; cursor: pointer;
-  transition: background-color .25s, color .25s, border-color .25s;
-}
-.btn-gold { background: var(--gold); color: var(--black); }
-.btn-gold:hover { background: var(--gold-light); }
-.btn-line-dark { border-color: rgba(255,255,255,.55); color: var(--white); }
-.btn-line-dark:hover { border-color: var(--white); background: rgba(255,255,255,.08); }
-.btn-line-light { border-color: var(--charcoal); color: var(--charcoal); }
-.btn-line-light:hover { background: var(--charcoal); color: var(--ivory); }
-.btn-ink { background: var(--charcoal); color: var(--ivory); }
-.btn-ink:hover { background: #000; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 1.7rem; border: 1.5px solid var(--ink); border-radius: 0; font: 600 .95rem/1 var(--sans); letter-spacing: .02em; text-decoration: none; cursor: pointer; }
+.btn-solid { background: var(--ink); color: var(--paper); }
+.btn-solid:hover { background: var(--gold-ink); border-color: var(--gold-ink); text-decoration: none; }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+
+/* skeleton loading (images and 3D slot) */
+.sk { position: relative; background: var(--paper-2); overflow: hidden; }
+.sk::before { content: ""; position: absolute; inset: 0; z-index: 2; background: var(--paper-2); animation: sk 1.3s ease-in-out infinite; }
+.sk.ready::before { display: none; }
+.sk img { width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.sk.ready img { opacity: 1; }
+@keyframes sk { 50% { background: #CFCBC1; } }
 
 /* nav */
-.nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 50;
-  padding-top: env(safe-area-inset-top, 0px);
-  transition: background-color .3s, border-color .3s;
-  border-bottom: 1px solid transparent;
-}
-.nav.solid { background: rgba(23,23,23,.94); border-bottom-color: var(--line-dark); backdrop-filter: blur(8px); }
-.nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 76px; gap: 1.5rem; }
-.wordmark { font-family: var(--display); font-weight: 700; font-size: 1.7rem; letter-spacing: .06em; text-decoration: none; }
+.nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 68px; }
+.wordmark { font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: -.03em; text-decoration: none; }
 .nav ul { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
-.nav ul a { text-decoration: none; font-size: .92rem; color: rgba(255,255,255,.85); }
-.nav ul a:hover { color: var(--white); }
-.nav ul a.nav-book { border: 1px solid var(--gold-light); color: var(--gold-light); padding: .55rem 1.1rem; border-radius: 2px; }
-.nav ul a.nav-book:hover { background: var(--gold); color: var(--black); border-color: var(--gold); }
-.menu-btn { display: none; background: none; border: 1px solid var(--line-dark); color: var(--white); width: 48px; height: 48px; border-radius: 2px; cursor: pointer; }
-.menu-btn span { display: block; width: 20px; height: 1.5px; background: currentColor; margin: 5px auto; transition: transform .25s, opacity .25s; }
-.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+.nav ul a { text-decoration: none; font-weight: 500; font-size: .98rem; }
+.nav ul a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.nav .btn { min-height: 44px; padding: 0 1.2rem; font-size: .9rem; }
+.menu-btn { display: none; width: 48px; height: 48px; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 0; }
+.menu-btn span { display: block; width: 20px; height: 2px; background: currentColor; margin: 5px auto; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
 .menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* hero */
-.hero { position: relative; min-height: max(640px, 94svh); display: flex; align-items: flex-end; overflow: hidden; background: var(--black); isolation: isolate; }
-.hero-photo {
-  position: absolute; z-index: -3; top: 0; right: 0; height: 100%; width: min(64%, 1000px);
-  object-fit: cover; object-position: 50% 18%;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 38%);
-  mask-image: linear-gradient(to right, transparent 0, #000 38%);
-  animation: photo-in 1.6s ease-out both;
-}
-.hero::before { /* overall dim + stronger on text side */
-  content: ""; position: absolute; inset: 0; z-index: -2;
-  background:
-    linear-gradient(to right, rgba(13,13,13,.9) 0%, rgba(13,13,13,.72) 34%, rgba(13,13,13,.18) 62%, rgba(13,13,13,.28) 100%),
-    rgba(13,13,13,.28);
-}
-.hero::after { /* bottom fade into next section */
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46%; z-index: -1;
-  background: linear-gradient(to bottom, rgba(23,23,23,0), rgba(23,23,23,.7) 55%, var(--charcoal) 100%);
-}
-.hero-copy { padding-block: 9rem 5.5rem; }
-.hero .label { color: var(--gold-light); animation: rise .9s .35s ease-out both; }
-.hero h1 { font-size: clamp(4.2rem, 14.5vw, 10.5rem); font-weight: 600; letter-spacing: .015em; line-height: .9; margin-top: 1.1rem; animation: rise 1s .5s ease-out both; }
-.hero .lede { margin-top: 1.7rem; font-size: clamp(1.1rem, 2.1vw, 1.35rem); color: rgba(255,255,255,.88); max-width: 30ch; animation: rise .9s .75s ease-out both; }
-.hero .cta { margin-top: 2.2rem; display: flex; flex-wrap: wrap; gap: .9rem; animation: rise .9s .95s ease-out both; }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-@keyframes photo-in { from { opacity: 0; } to { opacity: 1; } }
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(68px + 4rem) clamp(2.5rem, 5vw, 4.5rem); overflow: clip; background: var(--ink); color: var(--paper); }
+.hero-bg { position: absolute; inset: 0; background: #C2C2BC; }
+.hero-bg::before { background: #8a8a85; }
+.hero-bg img { position: absolute; top: 0; right: 0; bottom: 0; left: auto; width: 54%; object-position: 50% 0%; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(19, 19, 19, .6); }
+.hero .wrap { position: relative; z-index: 3; }
+.hero .label { color: #E3B25F; }
+.hero .label { display: block; }
+.name { margin-top: 1.2rem; font-weight: 800; font-size: min(19vw, 10.5rem); letter-spacing: -.055em; line-height: .86; white-space: nowrap; }
+.name .ch { display: inline-block; padding-bottom: .16em; margin-bottom: -.16em; transform-origin: 50% 100%; animation: letter 1.1s calc(.15s + var(--i) * .07s) cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes letter { from { opacity: 0; transform: perspective(700px) rotateX(-88deg) translateY(45%); } to { opacity: 1; transform: none; } }
+.hero-row { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); gap: 2rem clamp(2rem, 6vw, 6rem); align-items: end; }
+.hero .btn-solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.hero .btn-line { color: var(--paper); border-color: var(--paper); }
+.hero .btn-line:hover { background: var(--paper); color: var(--ink); }
+.hero :focus-visible { outline-color: #E3B25F; }
+.hero-copy { padding-right: clamp(1rem, 3vw, 3rem); padding-bottom: .4rem; }
+.lede { font-family: var(--display); font-weight: 500; font-size: clamp(1.45rem, 2.5vw, 2rem); line-height: 1.18; letter-spacing: -.02em; max-width: 20ch; }
+.hero .cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+.latest { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(233, 231, 226, .4); display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.4rem; font-size: .95rem; }
+.latest dt { color: rgba(233, 231, 226, .72); }
+.latest dd { margin: 0; font-weight: 600; }
 
 /* release */
-.release { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.cover {
-  aspect-ratio: 1; max-width: 100%; position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: clamp(1.4rem, 3vw, 2.4rem);
-  background: radial-gradient(120% 90% at 20% 0%, #3a2e25 0%, #1c1815 55%, #0d0d0d 100%);
-  box-shadow: 0 30px 60px rgba(0,0,0,.45);
-}
-.cover::before { content: ""; position: absolute; inset: 14px; border: 1px solid rgba(203,161,115,.55); pointer-events: none; }
-.cover .t { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .9; }
-.cover .s { margin-top: .8rem; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); }
-.cover .ph { position: absolute; top: 28px; right: 30px; font-size: .72rem; color: var(--grey-on-dark); }
-.release h2 { margin-top: 1rem; }
-.release .meta { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; color: var(--grey-on-dark); font-size: .95rem; }
-.release p.body { margin-top: 1.6rem; color: rgba(255,255,255,.86); }
-.release .cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .9rem; }
-.platforms { margin-top: 1.8rem; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .95rem; }
-.platforms a { text-decoration: none; color: var(--grey-on-dark); border-bottom: 1px solid var(--line-dark); padding-bottom: 2px; }
-.platforms a:hover { color: var(--white); border-color: var(--gold-light); }
+.rel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.disc-slot { position: relative; aspect-ratio: 1; width: 100%; max-width: 560px; justify-self: center; }
+.sk-disc { position: absolute; inset: 3%; border-radius: 50%; background: var(--paper-2); animation: sk 1.3s ease-in-out infinite; }
+.gl-ready .sk-disc { display: none; }
+.no-gl .sk-disc { background: #101010; animation: none; }
+.no-gl .sk-disc::after { content: ""; position: absolute; inset: 33%; border-radius: 50%; background: var(--gold); }
+.rel-text h2 { margin-top: 1rem; font-size: clamp(3.6rem, 10vw, 8.5rem); letter-spacing: -.05em; line-height: .88; }
+.meta { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; color: var(--ink-2); }
+.rel-text .body { margin-top: 1.5rem; max-width: 38ch; font-size: 1.2rem; }
+.rel-text .cta { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .8rem; }
+.platforms { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; font-size: .98rem; }
+.platforms a { color: var(--ink-2); }
 
 /* story */
-.story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
-.story figure { margin: 0; position: relative; }
-.story .frame { aspect-ratio: 4 / 5; overflow: hidden; background: #c9b79c; }
-.story .frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
-.story figcaption { margin-top: .8rem; font-size: .85rem; color: var(--grey-on-light); }
-.story h2 { margin-top: 1rem; }
-.story .text { margin-top: 2rem; display: grid; gap: 1.2rem; font-size: 1.12rem; color: #2a2825; }
-.story .facts { margin: 2.4rem 0 0; padding: 0; list-style: none; display: grid; gap: 0; max-width: 34rem; border-top: 1px solid var(--line-light); }
-.story .facts li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .85rem 0; border-bottom: 1px solid var(--line-light); font-size: .98rem; }
-.story .facts span:first-child { color: var(--grey-on-light); }
-.story .facts span:last-child { text-align: right; }
-.draft { margin-top: 1.6rem; font-size: .82rem; color: var(--grey-on-light); }
+.story-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 7vw, 7rem); align-items: center; }
+.portrait { aspect-ratio: 4 / 5; max-width: 440px; width: 100%; justify-self: center; }
+.credit { margin-top: .7rem; font-size: .88rem; color: var(--ink-2); max-width: 440px; justify-self: center; width: 100%; }
+.story-grid h2 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
+.statement { margin-top: 2rem; font-family: var(--display); font-weight: 600; font-size: clamp(1.8rem, 3.6vw, 3rem); line-height: 1.12; letter-spacing: -.025em; max-width: 24ch; }
+.statement .w { color: var(--dim); }
+.statement .w.on { color: var(--ink); }
+.facts { margin: 2.6rem 0 0; padding: 0; list-style: none; max-width: 34rem; border-top: 1px solid var(--line); }
+.facts li { display: flex; justify-content: space-between; gap: 1.5rem; padding: .95rem 0; border-bottom: 1px solid var(--line); }
+.facts span:first-child { color: var(--ink-2); }
+.facts span:last-child { text-align: right; font-weight: 500; }
+.draft { margin-top: 1.4rem; font-size: .85rem; color: var(--ink-2); }
 
-/* catalogue */
-.cat-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-.cat-head h2 { margin-top: 1rem; }
-.link-line { font-size: .92rem; text-decoration: none; border-bottom: 1px solid var(--charcoal); padding-bottom: 3px; }
-.grid { margin-top: 3rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.2rem); }
-.item a { text-decoration: none; display: block; }
-.art {
-  aspect-ratio: 1; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 1.2rem; color: var(--white);
-}
-.art.a1 { background: radial-gradient(110% 90% at 80% 0%, #4a3a2d, #1a1613 70%); }
-.art.a2 { background: radial-gradient(110% 90% at 20% 0%, #3a2e25, #0d0d0d 75%); }
-.art .n { font-family: var(--display); font-style: italic; font-weight: 600; font-size: clamp(2rem, 4vw, 3.2rem); line-height: .95; }
-.art::after { content: "Listen"; position: absolute; top: 1.1rem; right: 1.1rem; font-size: .72rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-light); opacity: 0; transition: opacity .25s; }
-.item a:hover .art::after, .item a:focus-visible .art::after { opacity: 1; }
-.art.empty { background: transparent; border: 1px dashed rgba(23,23,23,.35); color: var(--grey-on-light); align-items: center; justify-content: center; text-align: center; font-size: .92rem; padding: 1rem; }
-.item .cap { margin-top: .9rem; display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
-.item .cap b { font-weight: 500; }
-.item .cap span { color: var(--grey-on-light); }
+/* music list */
+.sec-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+.tracks { margin: 3rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--ink); }
+.track { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 1.2fr) minmax(0, 2.2fr) minmax(0, 2.4fr); gap: 1rem 2rem; align-items: center; padding: 1.7rem 0; border-bottom: 1px solid var(--line); }
+.track h3 { font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.6rem); letter-spacing: -.04em; line-height: .95; }
+.track .t-sub { margin-top: .35rem; color: var(--ink-2); font-size: .95rem; }
+.track .t-type { font-weight: 600; }
+.track .t-date { color: var(--ink-2); }
+.track .t-link { font-weight: 600; }
+.track .t-none { color: var(--ink-2); }
 
 /* video */
-.video-head { display: flex; align-items: end; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
-.video-head h2 { margin-top: 1rem; }
-.player { position: relative; display: block; margin-top: 3rem; aspect-ratio: 16 / 9; overflow: hidden; background: #000; text-decoration: none; }
-.player img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transition: transform .9s ease; }
-.player:hover img { transform: scale(1.025); }
-.player::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.75), rgba(0,0,0,.05) 55%); }
-.play { position: absolute; z-index: 2; left: 50%; top: 50%; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; border: 1px solid rgba(255,255,255,.8); display: grid; place-items: center; background: rgba(13,13,13,.35); backdrop-filter: blur(4px); transition: background-color .25s, border-color .25s; }
-.play::before { content: ""; border-left: 22px solid var(--white); border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 6px; }
-.player:hover .play { background: var(--gold); border-color: var(--gold); }
-.player .cap { position: absolute; z-index: 2; left: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 1.8rem); right: 1rem; }
-.player .cap b { display: block; font-family: var(--display); font-size: clamp(1.7rem, 4vw, 2.6rem); font-weight: 600; line-height: 1; }
-.player .cap span { font-size: .92rem; color: rgba(255,255,255,.78); }
+.vid-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.screen { position: relative; display: block; aspect-ratio: 5 / 4; text-decoration: none; }
+.screen .sk-img { position: absolute; inset: 0; }
+.screen .sk-img img { object-position: 50% 30%; }
+.play { position: absolute; z-index: 4; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; border-radius: 50%; background: var(--ink); display: grid; place-items: center; }
+.play::before { content: ""; border-left: 22px solid var(--paper); border-top: 13px solid transparent; border-bottom: 13px solid transparent; margin-left: 6px; }
+.screen:hover .play { background: var(--gold-ink); }
+.vid-text h2 { margin-top: 1rem; }
+.vid-text p { margin-top: 1.4rem; max-width: 34ch; font-size: 1.15rem; }
+.vid-text .btn { margin-top: 2rem; }
 
 /* booking */
-.book { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 7vw, 7rem); align-items: start; }
-.book h2 { margin-top: 1rem; }
-.book .intro { margin-top: 1.8rem; font-size: 1.12rem; color: #2a2825; }
-.book .photo { margin-top: 2.6rem; aspect-ratio: 4 / 3; overflow: hidden; max-width: 28rem; }
-.book .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
-.book .direct { margin-top: 1.4rem; font-size: .95rem; color: var(--grey-on-light); }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem 1.4rem; }
+.book-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.book-grid h2 { margin-top: 1rem; }
+.book-grid .intro { margin-top: 1.6rem; max-width: 36ch; font-size: 1.2rem; }
+.book-grid .direct { margin-top: 1.2rem; font-size: .95rem; color: var(--ink-2); }
+.laugh { margin-top: 2.4rem; aspect-ratio: 1; max-width: 22rem; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.3rem; }
 .field { display: grid; gap: .45rem; min-width: 0; }
 .field.full { grid-column: 1 / -1; }
-.field label { font-size: .88rem; font-weight: 500; }
-.field input, .field select, .field textarea {
-  width: 100%; font: inherit; font-size: 1rem; color: var(--charcoal); background: var(--white);
-  border: 1px solid rgba(23,23,23,.28); border-radius: 2px; padding: .85rem .9rem; min-height: 52px;
-}
+.field label { font-size: .92rem; font-weight: 600; }
+.field input, .field select { height: 54px; }
+.field input, .field select, .field textarea { width: 100%; min-height: 54px; font: inherit; font-size: 1rem; color: var(--ink); background: var(--field); border: 1.5px solid var(--ink); border-radius: 0; padding: .8rem .9rem; }
 .field textarea { min-height: 150px; resize: vertical; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: var(--gold); }
-.field .err { font-size: .84rem; color: #9B2C1F; min-height: 0; }
-.field.bad input, .field.bad select, .field.bad textarea { border-color: #9B2C1F; }
-.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
-.status { font-size: .95rem; max-width: 36ch; }
-.status.ok { color: #2F5D3A; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 3px solid var(--gold-ink); outline-offset: 0; }
+.field .err { font-size: .88rem; color: var(--err); font-weight: 500; }
+.field.bad input, .field.bad select, .field.bad textarea { border-color: var(--err); }
+.consent { grid-column: 1 / -1; font-size: .9rem; color: var(--ink-2); max-width: 52ch; }
+.form-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.4rem; }
+.status { font-size: .95rem; max-width: 40ch; color: var(--ink-2); }
+.status.ok { color: var(--ok); font-weight: 500; }
 
 /* footer */
-footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); padding-block: 4.5rem 2.5rem; }
-.foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 3fr); gap: 3rem; }
-.foot .wordmark { font-size: 2.2rem; display: inline-block; }
-.foot p { margin-top: 1rem; color: var(--grey-on-dark); }
-.foot h3 { font-family: var(--sans); font-size: .9rem; font-weight: 500; color: var(--gold-light); margin-bottom: 1rem; line-height: 1.3; }
-.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-.foot ul a { text-decoration: none; color: rgba(255,255,255,.85); font-size: .98rem; }
-.foot ul a:hover { color: var(--gold-light); }
-.legal { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line-dark); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .6rem 2rem; font-size: .85rem; color: var(--grey-on-dark); }
+footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-block: 4rem 2.2rem; }
+.foot { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 2.5fr) minmax(0, 2.5fr) minmax(0, 3fr); gap: 2.5rem; }
+.foot p { margin-top: 1rem; max-width: 28ch; color: var(--ink-2); }
+.foot h3 { font-family: var(--sans); font-size: .85rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 1rem; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+.foot ul a { text-decoration: none; }
+.foot ul a:hover { text-decoration: underline; }
+.social { display: flex !important; flex-wrap: wrap; gap: .6rem !important; }
+.social a { display: grid; place-items: center; width: 52px; height: 52px; border: 1.5px solid var(--ink); border-radius: 0; }
+.social a:hover { background: var(--ink); color: var(--paper); text-decoration: none; }
+.social svg { width: 24px; height: 24px; fill: currentColor; }
+.legal { margin-top: 3rem; padding-top: 1.4rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; font-size: .88rem; color: var(--ink-2); }
 
-.foot ul.social { display: flex; flex-wrap: wrap; gap: .7rem; }
-.social a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line-dark); border-radius: 50%; color: rgba(255,255,255,.85); transition: color .25s, border-color .25s; }
-.social a:hover { color: var(--gold-light); border-color: var(--gold-light); }
-.social svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+/* reveal on scroll */
+.js .rv { opacity: 0; transform: perspective(900px) translateY(36px) rotateX(8deg); transform-origin: 50% 100%; transition: opacity .8s ease, transform .9s cubic-bezier(.2, .8, .2, 1); transition-delay: var(--d, 0s); }
+.js .rv.in { opacity: 1; transform: none; }
 
 /* responsive */
 @media (max-width: 980px) {
   .menu-btn { display: block; }
-  .nav ul { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: rgba(13,13,13,.98); border-bottom: 1px solid var(--line-dark); padding: .5rem max(20px, env(safe-area-inset-left, 0px)) 1.2rem; display: none; }
+  .nav .btn { display: none; }
+  .nav ul { position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; gap: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding: .4rem max(20px, env(safe-area-inset-left, 0px)) 1rem; display: none; }
   .nav.open ul { display: flex; }
-  .nav.open { background: rgba(13,13,13,.98); }
-  .nav ul a { display: block; padding: 1rem 0; font-size: 1.05rem; border-bottom: 1px solid var(--line-dark); }
-  .nav ul a.nav-book { margin-top: 1rem; text-align: center; border-bottom: 1px solid var(--gold-light); }
-  .release, .story, .book { grid-template-columns: minmax(0, 1fr); }
-  .book .photo { display: none; }
+  .nav ul a { display: block; padding: 1rem 0; border-bottom: 1px solid var(--line); font-size: 1.1rem; }
+  .nav ul li:last-child a { border-bottom: 0; }
+  .rel-grid, .story-grid, .book-grid, .vid-grid { grid-template-columns: minmax(0, 1fr); }
+  .track { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .track > div:first-child { grid-column: 1 / -1; }
   .foot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .foot > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
-  .hero { min-height: 100svh; }
-  .hero-photo { width: 100%; height: 78%; object-position: 50% 12%; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); mask-image: linear-gradient(to bottom, #000 55%, transparent 100%); }
-  .hero::before { background: linear-gradient(to bottom, rgba(13,13,13,.55) 0%, rgba(13,13,13,.15) 30%, rgba(13,13,13,.55) 62%, rgba(13,13,13,.9) 100%); }
-  .hero::after { height: 34%; }
-  .hero-copy { padding-block: 7rem 3.2rem; }
+  .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { padding: 0; }
+  .hero-bg { top: 68px; }
+  .hero-bg img { width: 100%; -webkit-mask-image: none; mask-image: none; }
   .hero .cta .btn { flex: 1 1 100%; }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   form { grid-template-columns: minmax(0, 1fr); }
+  .laugh { display: none; }
   .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
-  .play::before { border-left-width: 17px; border-top-width: 10px; border-bottom-width: 10px; }
+  .play::before { border-left-width: 18px; border-top-width: 11px; border-bottom-width: 11px; margin-left: 5px; }
 }
-@media (max-width: 460px) {
-  .grid { gap: 1rem; }
-  .item .cap { flex-direction: column; gap: .1rem; }
+@media (max-width: 480px) {
   .foot { grid-template-columns: minmax(0, 1fr); }
+  .track { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js .rv { opacity: 1; transform: none; }
+  .statement .w { color: var(--ink); }
 }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js');</script>
+
+<canvas id="gl" aria-hidden="true"></canvas>
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="wordmark" href="#top" aria-label="JayMikee, back to top">JAYMIKEE</a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
+    <a class="wordmark" href="#top" aria-label="JayMikee, back to top">JayMikee</a>
     <ul id="menu">
       <li><a href="#story">About</a></li>
       <li><a href="#music">Music</a></li>
       <li><a href="#videos">Videos</a></li>
-      <li><a href="#invite" class="nav-book">Booking</a></li>
+      <li><a href="#invite">Booking</a></li>
     </ul>
+    <a class="btn btn-solid" href="#invite">Book JayMikee</a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
 <main id="top">
   <section class="hero" aria-label="JayMikee">
-    <img class="hero-photo" src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped, looking directly at the camera" fetchpriority="high">
+    <div class="hero-bg sk"><img src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped, looking at the camera" fetchpriority="high" width="815" height="1000"></div>
     <div class="wrap">
-      <div class="hero-copy">
-        <div class="label">Gospel artist / Creative storyteller</div>
-        <h1>JAYMIKEE</h1>
-        <p class="lede">Music, faith, and stories that point the heart toward God.</p>
-        <div class="cta">
-          <a class="btn btn-gold" href="#music">Listen to music</a>
-          <a class="btn btn-line-dark" href="#story">Discover the story</a>
+      <span class="label">Gospel artist and creative storyteller</span>
+      <h1 class="name" aria-label="JayMikee"><span class="ch" aria-hidden="true" style="--i:0">J</span><span class="ch" aria-hidden="true" style="--i:1">a</span><span class="ch" aria-hidden="true" style="--i:2">y</span><span class="ch" aria-hidden="true" style="--i:3">M</span><span class="ch" aria-hidden="true" style="--i:4">i</span><span class="ch" aria-hidden="true" style="--i:5">k</span><span class="ch" aria-hidden="true" style="--i:6">e</span><span class="ch" aria-hidden="true" style="--i:7">e</span></h1>
+      <div class="hero-row">
+        <div class="hero-copy">
+          <p class="lede">Music, faith, and stories that point the heart toward God.</p>
+          <div class="cta">
+            <a class="btn btn-solid" href="#music">Listen to music</a>
+            <a class="btn btn-line" href="#story">Discover the story</a>
+          </div>
         </div>
+        <dl class="latest">
+          <dt>Latest</dt><dd>Agbara, official video</dd>
+          <dt>Channel</dt><dd><a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">YouTube</a></dd>
+        </dl>
       </div>
     </div>
   </section>
 
-  <!-- Featured release -->
-  <section class="band band-dark" id="release" aria-labelledby="rel-h" style="padding-top: clamp(2rem, 4vw, 3.5rem)">
-    <div class="wrap release">
-      <div class="cover" role="img" aria-label="Placeholder cover for Agbara">
-        <span class="ph">Cover art goes here</span>
-        <div class="t">Agbara</div>
-        <div class="s">JayMikee</div>
-      </div>
-      <div>
-        <div class="label">Latest release</div>
+  <section class="section" id="release" aria-labelledby="rel-h">
+    <div class="wrap rel-grid">
+      <div class="disc-slot" id="discSlot" role="img" aria-label="A spinning vinyl record labelled Agbara"><div class="sk-disc"></div></div>
+      <div class="rel-text rv">
+        <span class="label">Latest release</span>
         <h2 id="rel-h">Agbara</h2>
         <div class="meta"><span>Official music video</span><span>Release date to confirm</span></div>
         <p class="body">Agbara is the Yoruba word for power. The official video is now on YouTube.</p>
         <div class="cta">
-          <a class="btn btn-gold" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Watch on YouTube</a>
-          <a class="btn btn-line-dark" href="#music">See all music</a>
+          <a class="btn btn-solid" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Watch on YouTube</a>
+          <a class="btn btn-line" href="#music">See all music</a>
         </div>
         <div class="platforms" aria-label="Listen on">
           <!-- PLACEHOLDER LINKS: replace with official streaming URLs -->
@@ -320,21 +288,16 @@ footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); pa
     </div>
   </section>
 
-  <!-- Artist story -->
-  <section class="band band-ivory" id="story" aria-labelledby="story-h">
-    <div class="wrap story">
-      <figure>
-        <div class="frame"><img src="img/portrait.jpg" alt="JayMikee in an olive polo shirt, hand at his chin" loading="lazy"></div>
-        <figcaption>Joshua Mike-Bamiloye</figcaption>
-      </figure>
+  <section class="section" id="story" aria-labelledby="story-h">
+    <div class="wrap story-grid">
+      <div class="rv">
+        <div class="portrait sk"><img src="img/portrait.jpg" alt="JayMikee in an olive polo shirt, hand at his chin" loading="lazy" width="480" height="640"></div>
+        <p class="credit" style="margin-top:.7rem">Joshua Mike-Bamiloye</p>
+      </div>
       <div>
-        <div class="label">The artist</div>
-        <h2 id="story-h">The artist behind the sound</h2>
-        <div class="text">
-          <p>JayMikee is a Nigerian gospel artist and creative storyteller. His work moves between worship songs, production and visual storytelling, with one aim: to point people toward God.</p>
-          <p>Whether he is leading a room in worship or releasing a new video, the song comes first and the story follows.</p>
-        </div>
-        <ul class="facts">
+        <h2 id="story-h" class="rv">The artist behind the sound</h2>
+        <p class="statement" id="statement">JayMikee is a Nigerian gospel artist and creative storyteller. His work moves between worship songs, production and visual storytelling, with one aim: to point people toward God.</p>
+        <ul class="facts rv">
           <li><span>Real name</span><span>Joshua Mike-Bamiloye</span></li>
           <li><span>Sound</span><span>Contemporary African gospel</span></li>
           <li><span>Work</span><span>Music, production, visual storytelling</span></li>
@@ -344,53 +307,60 @@ footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); pa
     </div>
   </section>
 
-  <!-- Catalogue -->
-  <section class="band band-ivory-2" id="music" aria-labelledby="music-h">
+  <section class="section band" id="music" aria-labelledby="music-h">
     <div class="wrap">
-      <div class="cat-head">
-        <div>
-          <div class="label">Music</div>
-          <h2 id="music-h">Albums, singles and videos</h2>
-        </div>
-        <a class="link-line" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Official YouTube channel</a>
+      <div class="sec-head rv">
+        <h2 id="music-h">Albums, singles<br>and videos</h2>
+        <a class="btn btn-line" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Official YouTube channel</a>
       </div>
-      <div class="grid">
-        <div class="item"><a href="#"><div class="art a1"><span class="n">Seven</span></div><div class="cap"><b>Seven</b><span>Album</span></div></a></div>
-        <div class="item"><a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener"><div class="art a2"><span class="n">Agbara</span></div><div class="cap"><b>Agbara</b><span>Video</span></div></a></div>
-        <div class="item"><a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener"><div class="art empty">More releases and<br>collaborations on YouTube</div><div class="cap"><b>Full catalogue</b><span>YouTube</span></div></a></div>
-      </div>
+      <ul class="tracks rv">
+        <li class="track">
+          <div><h3>Agbara</h3><p class="t-sub">JayMikee</p></div>
+          <span class="t-type">Video</span>
+          <span class="t-date">Release date to confirm</span>
+          <a class="t-link" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Watch on YouTube</a>
+        </li>
+        <li class="track">
+          <div><h3>Seven</h3><p class="t-sub">JayMikee</p></div>
+          <span class="t-type">Album</span>
+          <span class="t-date">Year to confirm</span>
+          <span class="t-none">Streaming link to be added</span>
+        </li>
+        <li class="track">
+          <div><h3>More releases</h3><p class="t-sub">Singles, live sessions and collaborations</p></div>
+          <span class="t-type">Channel</span>
+          <span class="t-date">Updated on YouTube</span>
+          <a class="t-link" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Browse the channel</a>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- Featured video -->
-  <section class="band band-black" id="videos" aria-labelledby="vid-h">
-    <div class="wrap">
-      <div class="video-head">
-        <div>
-          <div class="label">Watch</div>
-          <h2 id="vid-h">Live and on screen</h2>
-        </div>
-        <p class="muted-dark" style="max-width: 34ch">Videos open on JayMikee's official YouTube channel.</p>
-      </div>
-      <a class="player" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener" aria-label="Watch Agbara on YouTube">
-        <img src="img/live.jpg" alt="JayMikee singing into a microphone on stage in a white outfit, band behind him" loading="lazy">
+  <section class="section" id="videos" aria-labelledby="vid-h">
+    <div class="wrap vid-grid">
+      <a class="screen rv" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener" aria-label="Watch Agbara on YouTube">
+        <div class="sk-img sk"><img src="img/live.jpg" alt="JayMikee singing into a microphone on stage in a white outfit, band behind him" loading="lazy" width="619" height="495"></div>
         <span class="play" aria-hidden="true"></span>
-        <span class="cap"><b>Agbara</b><span>Official music video</span></span>
       </a>
+      <div class="vid-text rv" style="--d:.1s">
+        <span class="label">Watch</span>
+        <h2 id="vid-h">Live and on screen</h2>
+        <p class="muted">Videos open on JayMikee's official YouTube channel.</p>
+        <a class="btn btn-solid" href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener">Open the channel</a>
+      </div>
     </div>
   </section>
 
-  <!-- Booking -->
-  <section class="band band-ivory" id="invite" aria-labelledby="inv-h">
-    <div class="wrap book">
-      <div>
-        <div class="label">Booking and enquiries</div>
-        <h2 id="inv-h">Invite JayMikee</h2>
+  <section class="section band" id="invite" aria-labelledby="inv-h">
+    <div class="wrap book-grid">
+      <div class="rv">
+        <span class="label">Booking and enquiries</span>
+        <h2 id="inv-h">Invite<br>JayMikee</h2>
         <p class="intro">For worship gatherings, concerts, conferences, media and collaborations. Tell us about your event and the team will reply.</p>
-        <div class="photo"><img src="img/laugh.jpg" alt="JayMikee laughing, in black and white" loading="lazy"></div>
         <p class="direct">Booking email to be confirmed.</p>
+        <div class="laugh sk"><img src="img/laugh.jpg" alt="JayMikee laughing, in black and white" loading="lazy" width="554" height="554"></div>
       </div>
-      <form id="enquiry" novalidate>
+      <form id="enquiry" class="rv" style="--d:.1s" novalidate>
         <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" autocomplete="name" required><span class="err" id="e-name" role="alert"></span></div>
         <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" id="e-email" role="alert"></span></div>
         <div class="field"><label for="f-phone">Phone (optional)</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -403,8 +373,9 @@ footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); pa
         <div class="field"><label for="f-date">Event date (if known)</label><input id="f-date" name="date" type="date"></div>
         <div class="field full"><label for="f-loc">City and venue</label><input id="f-loc" name="loc" type="text"></div>
         <div class="field full"><label for="f-msg">Message</label><textarea id="f-msg" name="msg" required></textarea><span class="err" id="e-msg" role="alert"></span></div>
+        <p class="consent">By sending this enquiry you agree to the <a href="privacy.html">Privacy Policy</a> and the <a href="terms.html">Terms of Service</a>.</p>
         <div class="form-foot">
-          <button class="btn btn-ink" type="submit">Send enquiry</button>
+          <button class="btn btn-solid" type="submit">Send enquiry</button>
           <p class="status" id="status" role="status"></p>
         </div>
       </form>
@@ -415,57 +386,75 @@ footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); pa
 <footer>
   <div class="wrap">
     <div class="foot">
-      <div>
-        <a class="wordmark" href="#top">JAYMIKEE</a>
-        <p>For the glory of God. Through music and story.</p>
-      </div>
-      <nav aria-label="Footer">
-        <h3>Explore</h3>
-        <ul>
-          <li><a href="#story">About</a></li>
-          <li><a href="#music">Music</a></li>
-          <li><a href="#videos">Videos</a></li>
-          <li><a href="#invite">Booking</a></li>
-        </ul>
-      </nav>
+      <div><a class="wordmark" href="#top" style="font-size:1.9rem">JayMikee</a><p>For the glory of God. Through music and story.</p></div>
+      <nav aria-label="Footer"><h3>Explore</h3><ul><li><a href="#story">About</a></li><li><a href="#music">Music</a></li><li><a href="#videos">Videos</a></li><li><a href="#invite">Booking</a></li></ul></nav>
+      <nav aria-label="Legal"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li></ul></nav>
       <div>
         <h3>Follow and listen</h3>
         <ul class="social">
-          <li><a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></a></li>
-          <!-- PLACEHOLDER LINKS: replace with official accounts, and swap these generic glyphs for each platform's official brand icon -->
-          <li><a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8.5 6l1.2-2h4.6l1.2 2"/></svg></a></li>
-          <li><a href="#" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></a></li>
-          <li><a href="#" aria-label="Apple Music" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+          <!-- PLACEHOLDER LINKS: replace the # with the official account URLs -->
+          <li><a href="#" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+          <li><a href="#" aria-label="Spotify" title="Spotify"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg></a></li>
+          <li><a href="#" aria-label="Apple Music" title="Apple Music"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.994 6.124a9.23 9.23 0 00-.24-2.19c-.317-1.31-1.062-2.31-2.18-3.043a5.022 5.022 0 00-1.877-.726 10.496 10.496 0 00-1.564-.15c-.04-.003-.083-.01-.124-.013H5.986c-.152.01-.303.017-.455.026-.747.043-1.49.123-2.193.4-1.336.53-2.3 1.452-2.865 2.78-.192.448-.292.925-.363 1.408-.056.392-.088.785-.1 1.18 0 .032-.007.062-.01.093v12.223c.01.14.017.283.027.424.05.815.154 1.624.497 2.373.65 1.42 1.738 2.353 3.234 2.801.42.127.856.187 1.293.228.555.053 1.11.06 1.667.06h11.03a12.5 12.5 0 001.57-.1c.822-.106 1.596-.35 2.295-.81a5.046 5.046 0 001.88-2.207c.186-.42.293-.87.37-1.324.113-.675.138-1.358.137-2.04-.002-3.8 0-7.595-.003-11.393zm-6.423 3.99v5.712c0 .417-.058.827-.244 1.206-.29.59-.76.962-1.388 1.14-.35.1-.706.157-1.07.173-.95.045-1.773-.6-1.943-1.536a1.88 1.88 0 011.038-2.022c.323-.16.67-.25 1.018-.324.378-.082.758-.153 1.134-.24.274-.063.457-.23.51-.516a.904.904 0 00.02-.193c0-1.815 0-3.63-.002-5.443a.725.725 0 00-.026-.185c-.04-.15-.15-.243-.304-.234-.16.01-.318.035-.475.066-.76.15-1.52.303-2.28.456l-2.325.47-1.374.278c-.016.003-.032.01-.048.013-.277.077-.377.203-.39.49-.002.042 0 .086 0 .13-.002 2.602 0 5.204-.003 7.805 0 .42-.047.836-.215 1.227-.278.64-.77 1.04-1.434 1.233-.35.1-.71.16-1.075.172-.96.036-1.755-.6-1.92-1.544-.14-.812.23-1.685 1.154-2.075.357-.15.73-.232 1.108-.31.287-.06.575-.116.86-.177.383-.083.583-.323.6-.714v-.15c0-2.96 0-5.922.002-8.882 0-.123.013-.25.042-.37.07-.285.273-.448.546-.518.255-.066.515-.112.774-.165.733-.15 1.466-.296 2.2-.444l2.27-.46c.67-.134 1.34-.27 2.01-.403.22-.043.442-.088.663-.106.31-.025.523.17.554.482.008.073.012.148.012.223.002 1.91.002 3.822 0 5.732z"/></svg></a></li>
         </ul>
       </div>
     </div>
-    <div class="legal"><span>© 2026 JayMikee. All rights reserved.</span><span>Studio portrait © Jolaadura Ezekiel</span></div>
+    <div class="legal"><span>© 2026 JayMikee. All rights reserved.</span><span>Studio portrait © Jolaadura Ezekiel. Brand icons from Simple Icons (CC0).</span></div>
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function () {
-  var nav = document.getElementById('nav'), btn = document.getElementById('menuBtn');
-  function onScroll() { nav.classList.toggle('solid', window.scrollY > 60); }
-  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
-  function setMenu(open) { nav.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); }
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var $ = function (id) { return document.getElementById(id); };
+  var root = document.documentElement;
+
+  /* menu */
+  var nav = $('nav'), btn = $('menuBtn');
+  function setMenu(o) { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', String(o)); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
   btn.addEventListener('click', function () { setMenu(!nav.classList.contains('open')); });
   document.querySelectorAll('#menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
 
-  var form = document.getElementById('enquiry'), status = document.getElementById('status');
+  /* skeletons: shown until each image has really loaded */
+  var boxes = document.querySelectorAll('.sk');
+  boxes.forEach(function (box) {
+    var img = box.querySelector('img'); if (!img) return;
+    function ok() { box.classList.add('ready'); }
+    if (img.complete && img.naturalWidth) ok(); else { img.addEventListener('load', ok); img.addEventListener('error', ok); }
+  });
+  setTimeout(function () { boxes.forEach(function (b) { b.classList.add('ready'); }); }, 8000);
+
+  /* reveal on scroll */
+  var rv = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .1, rootMargin: '0px 0px -5% 0px' });
+    rv.forEach(function (el) { io.observe(el); });
+  } else { rv.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* statement lights up word by word */
+  var st = $('statement'), words = [];
+  (function () {
+    var t = st.textContent.trim().split(/\s+/); st.textContent = '';
+    t.forEach(function (w, i) { var s = document.createElement('span'); s.className = 'w'; s.textContent = w; st.appendChild(s); if (i < t.length - 1) st.appendChild(document.createTextNode(' ')); words.push(s); });
+  })();
+  function updateWords() {
+    var r = st.getBoundingClientRect(), vh = window.innerHeight;
+    var p = Math.min(1, Math.max(0, (vh * .9 - r.top) / (r.height + vh * .2)));
+    var n = reduce ? words.length : Math.round(p * words.length * 1.5);
+    words.forEach(function (w, i) { w.classList.toggle('on', i < n); });
+  }
+
+  /* form */
+  var form = $('enquiry'), status = $('status');
   var rules = {
     name: function (v) { return v.trim() ? '' : 'Enter your name.'; },
     email: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim()) ? '' : 'Enter a valid email address.'; },
     type: function (v) { return v ? '' : 'Choose an enquiry type.'; },
     msg: function (v) { return v.trim().length >= 10 ? '' : 'Write a short message (at least 10 characters).'; }
   };
-  function check(k) {
-    var el = form.elements[k], msg = rules[k](el.value);
-    document.getElementById('e-' + k).textContent = msg;
-    el.closest('.field').classList.toggle('bad', !!msg);
-    el.setAttribute('aria-invalid', msg ? 'true' : 'false');
-    return !msg;
-  }
+  function check(k) { var el = form.elements[k], m = rules[k](el.value); $('e-' + k).textContent = m; el.closest('.field').classList.toggle('bad', !!m); el.setAttribute('aria-invalid', m ? 'true' : 'false'); return !m; }
   Object.keys(rules).forEach(function (k) { form.elements[k].addEventListener('blur', function () { check(k); }); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -475,6 +464,82 @@ footer { background: var(--charcoal); border-top: 1px solid var(--line-dark); pa
     status.className = 'status ok';
     status.textContent = 'Design preview: the form works, but it is not connected to an inbox yet, so nothing was sent.';
   });
+
+  /* WebGL: one vinyl that travels from the hero to the release slot as you scroll */
+  var gl = null;
+  function initGL() {
+    if (!window.THREE) return null;
+    var T = window.THREE, canvas = $('gl'), renderer, TAU = Math.PI * 2;
+    try { renderer = new T.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
+    renderer.setClearColor(0x000000, 0);
+    renderer.outputEncoding = T.sRGBEncoding;
+    var scene = new T.Scene();
+    var camera = new T.PerspectiveCamera(45, 1, .1, 100); camera.position.set(0, 0, 8);
+    var worldH = 2 * 8 * Math.tan(T.MathUtils.degToRad(22.5));
+
+    var tex = document.createElement('canvas'); tex.width = tex.height = 1024;
+    function drawDisc() {
+      var x = tex.getContext('2d'), s = 1024, c = s / 2;
+      x.fillStyle = '#101010'; x.fillRect(0, 0, s, s);
+      for (var r = 190; r < 500; r += 1.7) { x.beginPath(); x.arc(c, c, r, 0, TAU); x.strokeStyle = 'rgba(255,255,255,' + (.02 + Math.random() * .05).toFixed(3) + ')'; x.lineWidth = 1; x.stroke(); }
+      [262, 332, 402, 458].forEach(function (r) { x.beginPath(); x.arc(c, c, r, 0, TAU); x.strokeStyle = 'rgba(0,0,0,.85)'; x.lineWidth = 3; x.stroke(); });
+      x.fillStyle = '#B8812A'; x.beginPath(); x.arc(c, c, 175, 0, TAU); x.fill();
+      x.fillStyle = '#131313'; x.textAlign = 'center';
+      x.font = '800 66px "Bricolage Grotesque", Arial, sans-serif'; x.fillText('AGBARA', c, c - 6);
+      x.font = '600 30px "Instrument Sans", Arial, sans-serif'; x.fillText('JAYMIKEE', c, c + 48);
+      x.beginPath(); x.arc(c, c, 14, 0, TAU); x.fillStyle = '#E9E7E2'; x.fill();
+    }
+    drawDisc();
+    var dtex = new T.CanvasTexture(tex); dtex.encoding = T.sRGBEncoding; dtex.wrapS = dtex.wrapT = T.RepeatWrapping; dtex.repeat.set(-1, -1); dtex.offset.set(1, 1); dtex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { drawDisc(); dtex.needsUpdate = true; if (gl) gl.render(0); });
+    var side = new T.MeshStandardMaterial({ color: 0x0d0d0d, roughness: .6, metalness: 0 });
+    var top = new T.MeshStandardMaterial({ map: dtex, roughness: .5, metalness: 0 });
+    var disc = new T.Mesh(new T.CylinderGeometry(1, 1, .06, 96, 1), [side, top, top]);
+    var vinyl = new T.Group(); vinyl.add(disc); scene.add(vinyl);
+    scene.add(new T.AmbientLight(0xffffff, .4));
+    var key = new T.DirectionalLight(0xffffff, .55); key.position.set(-3, 4, 5); scene.add(key);
+
+    var slot = $('discSlot'), spin = 0, lastSY = window.scrollY, first = true;
+    var lerp = function (a, b, t) { return a + (b - a) * t; }, ease = function (t) { return t * t * (3 - 2 * t); };
+    function resize() {
+      var w = window.innerWidth, h = window.innerHeight;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, w < 760 ? 1.5 : 2)); renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
+    }
+    resize(); window.addEventListener('resize', function () { resize(); if (reduce) render(0); });
+
+    function render(t) {
+      var vw = window.innerWidth, vh = window.innerHeight, sy = window.scrollY, ppw = worldH / vh;
+      var rs = slot.getBoundingClientRect(), ra = rs;
+      var e = 1;
+      var cx = lerp(ra.left + ra.width / 2, rs.left + rs.width / 2, e);
+      var cy = lerp(ra.top + ra.height / 2, rs.top + rs.height / 2, e);
+      var d = lerp(ra.width, rs.width, e);
+      vinyl.visible = rs.bottom > -150 && d > 0;
+      if (vinyl.visible) {
+        vinyl.position.set((cx - vw / 2) * ppw, -(cy - vh / 2) * ppw, 0);
+        vinyl.scale.setScalar(d * ppw / 2);
+        vinyl.rotation.x = lerp(.5, .98, e) + (reduce ? 0 : Math.sin(t * .0006) * .03);
+        vinyl.rotation.y = lerp(-.25, .35, e);
+        vinyl.rotation.z = lerp(-.1, .06, e);
+        if (!reduce) spin += .005 + Math.abs(sy - lastSY) * .004;
+        disc.rotation.y = spin;
+        renderer.render(scene, camera);
+      } else renderer.clear();
+      lastSY = sy;
+      if (first) { first = false; root.classList.add('gl-ready'); }
+    }
+    return { render: render };
+  }
+  gl = initGL();
+  if (!gl) root.classList.add('no-gl');
+
+  function frame(t) { updateWords(); if (gl) gl.render(t); requestAnimationFrame(frame); }
+  if (reduce) {
+    updateWords();
+    if (gl) { gl.render(0); }
+    window.addEventListener('scroll', function () { updateWords(); if (gl) gl.render(0); }, { passive: true });
+  } else { requestAnimationFrame(frame); }
 })();
 </script>
 </body>
