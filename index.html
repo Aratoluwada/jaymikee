@@ -66,7 +66,7 @@ h2 { font-weight: 700; font-size: clamp(2.5rem, 5.8vw, 4.9rem); letter-spacing: 
 .nav { position: fixed; z-index: 50; top: 0; left: 0; right: 0; background: var(--paper); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top, 0px); }
 .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 68px; }
 .wordmark { font-family: var(--display); font-weight: 800; font-size: 1.45rem; letter-spacing: -.03em; text-decoration: none; }
-.nav ul { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.nav ul { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
 .nav ul a { text-decoration: none; font-weight: 500; font-size: .98rem; }
 .nav ul a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 .nav .btn { min-height: 44px; padding: 0 1.2rem; font-size: .9rem; }
@@ -99,6 +99,13 @@ h2 { font-weight: 700; font-size: clamp(2.5rem, 5.8vw, 4.9rem); letter-spacing: 
 .latest { margin: 0; padding-top: 1rem; border-top: 1px solid rgba(233, 231, 226, .4); display: grid; grid-template-columns: auto 1fr; gap: .3rem 1.4rem; font-size: .95rem; }
 .latest dt { color: rgba(233, 231, 226, .72); }
 .latest dd { margin: 0; font-weight: 600; }
+
+.gallery { margin-top: 3rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(.8rem, 2vw, 1.6rem); align-items: start; }
+.gal { position: relative; aspect-ratio: 4 / 5; margin: 0; }
+.gal .sk-img { position: absolute; inset: 0; }
+.gal:nth-child(even) { margin-top: clamp(1.5rem, 5vw, 4rem); }
+.gal img { object-position: 50% 20%; }
+@media (max-width: 720px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gal:nth-child(even) { margin-top: 1.5rem; } }
 
 /* release */
 .rel-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
@@ -236,9 +243,11 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   <div class="wrap">
     <a class="wordmark" href="#top" aria-label="JayMikee, back to top">JayMikee</a>
     <ul id="menu">
+      <li><a href="#top">Home</a></li>
       <li><a href="#story">About</a></li>
-      <li><a href="#music">Music</a></li>
+      <li><a href="#music">Discography</a></li>
       <li><a href="#videos">Videos</a></li>
+      <li><a href="#gallery">Gallery</a></li>
       <li><a href="#invite">Booking</a></li>
     </ul>
     <a class="btn btn-solid" href="#invite">Book JayMikee</a>
@@ -351,6 +360,21 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
     </div>
   </section>
 
+  <section class="section" id="gallery" aria-labelledby="gal-h">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2 id="gal-h">Gallery</h2>
+        <p class="muted">Portraits and moments from the stage.</p>
+      </div>
+      <div class="gallery">
+        <figure class="gal rv"><div class="sk-img sk"><img src="img/portrait.jpg" alt="JayMikee in an olive polo shirt, hand at his chin" loading="lazy" width="480" height="640"></div></figure>
+        <figure class="gal rv" style="--d:.08s"><div class="sk-img sk"><img src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped, looking at the camera" loading="lazy" width="815" height="1000"></div></figure>
+        <figure class="gal rv" style="--d:.16s"><div class="sk-img sk"><img src="img/laugh.jpg" alt="JayMikee laughing in a black and white portrait" loading="lazy" width="554" height="554"></div></figure>
+        <figure class="gal rv" style="--d:.24s"><div class="sk-img sk"><img src="img/live.jpg" alt="JayMikee singing into a microphone on stage" loading="lazy" width="619" height="495"></div></figure>
+      </div>
+    </div>
+  </section>
+
   <section class="section band" id="invite" aria-labelledby="inv-h">
     <div class="wrap book-grid">
       <div class="rv">
@@ -387,7 +411,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   <div class="wrap">
     <div class="foot">
       <div><a class="wordmark" href="#top" style="font-size:1.9rem">JayMikee</a><p>For the glory of God. Through music and story.</p></div>
-      <nav aria-label="Footer"><h3>Explore</h3><ul><li><a href="#story">About</a></li><li><a href="#music">Music</a></li><li><a href="#videos">Videos</a></li><li><a href="#invite">Booking</a></li></ul></nav>
+      <nav aria-label="Footer"><h3>Explore</h3><ul><li><a href="#top">Home</a></li><li><a href="#story">About</a></li><li><a href="#music">Discography</a></li><li><a href="#videos">Videos</a></li><li><a href="#gallery">Gallery</a></li><li><a href="#invite">Booking</a></li></ul></nav>
       <nav aria-label="Legal"><h3>Legal</h3><ul><li><a href="privacy.html">Privacy Policy</a></li><li><a href="terms.html">Terms of Service</a></li></ul></nav>
       <div>
         <h3>Follow and listen</h3>
