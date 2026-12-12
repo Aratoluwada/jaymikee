@@ -127,11 +127,14 @@ h2 { font-weight: 700; font-size: clamp(2.5rem, 5.8vw, 4.9rem); letter-spacing: 
 .platforms.sm a { width: 40px; height: 40px; }
 .platforms.sm svg { width: 19px; height: 19px; }
 .platforms.sm { margin-top: 0; gap: .4rem; }
-.ribbon { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; background: var(--ink); }
-.ribbon .sk { aspect-ratio: 4 / 5; background: #2a2a2a; }
+.ribbon { overflow: hidden; background: var(--ink); }
+.rtrack { display: flex; width: max-content; animation: ribbon-left 80s linear infinite; }
+.rset { display: flex; }
+.ribbon .sk { flex: none; height: clamp(220px, 28vw, 400px); aspect-ratio: 4 / 5; background: #2a2a2a; }
 .ribbon .sk::before { background: #2a2a2a; }
 .ribbon img { object-position: 50% 20%; }
-@media (max-width: 720px) { .ribbon { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ribbon .sk:nth-child(n+4) { display: none; } }
+@keyframes ribbon-left { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ribbon { overflow-x: auto; } .rtrack { animation: none; } }
 .strip { margin-top: 3rem; display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 1rem; }
 .strip a { flex: 0 0 min(78%, 340px); scroll-snap-align: start; text-decoration: none; }
 .strip .sk { aspect-ratio: 16 / 10; }
@@ -319,11 +322,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   </section>
 
   <div class="ribbon" aria-hidden="true">
-    <div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div>
-    <div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div>
-    <div class="sk"><img src="img/laugh.jpg" alt="" loading="lazy" width="554" height="554"></div>
-    <div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="815" height="1000"></div>
-    <div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div>
+    <div class="rtrack"><div class="rset"><div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div><div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div><div class="sk"><img src="img/laugh.jpg" alt="" loading="lazy" width="554" height="554"></div><div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="815" height="1000"></div><div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div><div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div><div class="sk"><img src="img/laugh.jpg" alt="" loading="lazy" width="554" height="554"></div><div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="815" height="1000"></div></div><div class="rset"><div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div><div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div><div class="sk"><img src="img/laugh.jpg" alt="" loading="lazy" width="554" height="554"></div><div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="815" height="1000"></div><div class="sk"><img src="img/portrait.jpg" alt="" loading="lazy" width="480" height="640"></div><div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div><div class="sk"><img src="img/laugh.jpg" alt="" loading="lazy" width="554" height="554"></div><div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="815" height="1000"></div></div></div>
   </div>
 
   <section class="section" id="release" aria-labelledby="rel-h">
