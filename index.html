@@ -99,10 +99,11 @@ h2 { font-weight: 700; font-size: clamp(2.5rem, 5.8vw, 4.9rem); letter-spacing: 
 .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
 
 /* hero */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(76px + 4rem) clamp(2.5rem, 5vw, 4.5rem); overflow: clip; isolation: isolate; background: #111; color: var(--paper); }
-.hero-bg { position: absolute; inset: 0; z-index: -1; background: #111; }
-.hero-bg img { position: absolute; top: 0; right: 0; bottom: 0; left: auto; width: 68%; height: 100%; object-fit: cover; object-position: 50% 12%; opacity: 1; -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 8%, #000 25%); mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,.35) 8%, #000 25%); }
-.hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(12,12,12,.98) 0%, rgba(12,12,12,.88) 27%, rgba(12,12,12,.36) 58%, rgba(12,12,12,.08) 100%), linear-gradient(0deg, rgba(12,12,12,.82) 0%, transparent 48%); }
+.hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; padding-block: calc(68px + 4rem) clamp(2.5rem, 5vw, 4.5rem); overflow: clip; background: var(--ink); color: var(--paper); }
+.hero-bg { position: absolute; inset: 0; background: #C2C2BC; }
+.hero-bg::before { background: #8a8a85; }
+.hero-bg img { position: absolute; top: 0; right: 0; bottom: 0; left: auto; width: 54%; object-position: 50% 0%; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
+.hero-bg::after { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(19, 19, 19, .6); }
 .hero .wrap { position: relative; z-index: 3; }
 .hero .label { color: #E3B25F; }
 .hero .label { display: block; }
@@ -323,7 +324,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   <section class="hero" aria-label="JayMikee">
     <div class="hero-bg sk"><img src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped, looking at the camera" fetchpriority="high" width="815" height="1000"></div>
     <div class="wrap">
-      <span class="label">Gospel artist and creative storyteller</span>
+      <span class="label">Gospel artist</span>
       <h1 class="name" aria-label="JayMikee"><span class="ch" aria-hidden="true" style="--i:0">J</span><span class="ch" aria-hidden="true" style="--i:1">a</span><span class="ch" aria-hidden="true" style="--i:2">y</span><span class="ch" aria-hidden="true" style="--i:3">M</span><span class="ch" aria-hidden="true" style="--i:4">i</span><span class="ch" aria-hidden="true" style="--i:5">k</span><span class="ch" aria-hidden="true" style="--i:6">e</span><span class="ch" aria-hidden="true" style="--i:7">e</span></h1>
       <div class="hero-row">
         <div class="hero-copy">
