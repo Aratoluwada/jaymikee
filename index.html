@@ -271,11 +271,24 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   .foot > :first-child { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
-  .hero-row { grid-template-columns: minmax(0, 1fr); }
+  .hero {
+    min-height: 100svh;
+    padding-block: 76px 1.25rem;
+    align-items: flex-end;
+  }
+  .hero-row { grid-template-columns: minmax(0, 1fr); gap: .8rem; margin-top: .85rem; }
   .hero-copy { padding: 0; }
-  .hero-bg { top: 68px; }
-  .hero-bg img { width: 100%; -webkit-mask-image: none; mask-image: none; }
-  .hero .cta .btn { flex: 1 1 100%; }
+  .hero-bg { top: 58px; }
+  .hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 12%; -webkit-mask-image: none; mask-image: none; }
+  .hero-bg::after { background: linear-gradient(to bottom, rgba(19,19,19,.04) 18%, rgba(19,19,19,.12) 42%, rgba(19,19,19,.82) 100%); }
+  .name { margin-top: 0; font-size: clamp(2.8rem, 13vw, 5rem); line-height: .9; letter-spacing: -.06em; }
+  .lede { max-width: 26ch; font-size: clamp(1rem, 4.2vw, 1.2rem); line-height: 1.15; }
+  .hero .cta { margin-top: .85rem; gap: .55rem; }
+  .hero .cta .btn { flex: 0 1 auto; min-height: 42px; padding-inline: .85rem; font-size: .78rem; }
+  .latest { max-width: 100%; width: max-content; grid-template-columns: 1fr 1fr; padding: .55rem .7rem; gap: .15rem .8rem; font-size: .75rem; }
+  .latest dt { font-size: .62rem; }
+  .latest dd { font-size: .82rem; }
+  .latest-cover { width: 58px; }
   form { grid-template-columns: minmax(0, 1fr); }
   .laugh { display: none; }
   .play { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
@@ -324,11 +337,10 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   <section class="hero" aria-label="JayMikee">
     <div class="hero-bg sk"><img src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped, looking at the camera" fetchpriority="high" width="815" height="1000"></div>
     <div class="wrap">
-      <span class="label">Gospel artist</span>
       <h1 class="name" aria-label="JayMikee"><span class="ch" aria-hidden="true" style="--i:0">J</span><span class="ch" aria-hidden="true" style="--i:1">a</span><span class="ch" aria-hidden="true" style="--i:2">y</span><span class="ch" aria-hidden="true" style="--i:3">M</span><span class="ch" aria-hidden="true" style="--i:4">i</span><span class="ch" aria-hidden="true" style="--i:5">k</span><span class="ch" aria-hidden="true" style="--i:6">e</span><span class="ch" aria-hidden="true" style="--i:7">e</span></h1>
       <div class="hero-row">
         <div class="hero-copy">
-          <p class="lede">Music, faith, and stories that point the heart toward God.</p>
+          <p class="lede">Music that points hearts to God.</p>
           <div class="cta">
             <a class="btn btn-solid" href="#music">Listen to music</a>
             <a class="btn btn-line" href="about.html">Discover the story</a>
