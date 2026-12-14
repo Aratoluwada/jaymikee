@@ -259,7 +259,26 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
 
 .page-head { padding-block: calc(68px + clamp(3rem, 7vw, 6rem)) clamp(2rem, 5vw, 4rem); }
 .page-head h1 { margin-top: 1.2rem; font-weight: 800; font-size: clamp(2.6rem, 7.2vw, 6.4rem); letter-spacing: -.045em; line-height: .94; max-width: 16ch; }
-.page-head .statement { max-width: 30ch; margin-top: 2.4rem; }
+.page-head .statement { max-width: 19ch; margin: 0; }
+.about-intro { display: grid; grid-template-columns: minmax(0, 7fr) minmax(220px, 5fr); gap: clamp(2rem, 6vw, 6rem); align-items: end; margin-top: clamp(2rem, 4vw, 3.5rem); }
+.intro-aside { border-left: 1px solid var(--line); padding: .3rem 0 .3rem 1.4rem; max-width: 25rem; }
+.intro-index { display: block; color: var(--gold-ink); font-size: .75rem; font-weight: 700; letter-spacing: .14em; }
+.intro-aside p { margin-top: .8rem; color: var(--ink-2); font-size: 1rem; line-height: 1.55; }
+.intro-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.intro-pillars > div { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: baseline; padding: 1.1rem 1.2rem 1.1rem 0; }
+.intro-pillars > div + div { border-left: 1px solid var(--line); padding-left: 1.2rem; }
+.intro-pillars span { grid-row: span 2; color: var(--gold-ink); font-size: .75rem; font-weight: 700; }
+.intro-pillars strong { font-family: var(--display); font-size: clamp(1.25rem, 2.2vw, 1.8rem); letter-spacing: -.025em; line-height: 1.1; }
+.intro-pillars small { color: var(--ink-2); font-size: .85rem; margin-top: .2rem; }
+@media (max-width: 720px) {
+  .about-intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .page-head .statement { max-width: 18ch; }
+  .intro-aside { margin-left: .2rem; }
+  .intro-pillars > div { grid-template-columns: auto 1fr; padding: .9rem .5rem .9rem 0; column-gap: .45rem; }
+  .intro-pillars > div + div { padding-left: .6rem; }
+  .intro-pillars strong { font-size: 1.05rem; }
+  .intro-pillars small { font-size: .72rem; }
+}
 .section.tight { padding-top: clamp(1rem, 3vw, 2rem); }
 .prose p + p { margin-top: 1.1rem; }
 .prose { margin-top: 1.8rem; max-width: 36rem; font-size: 1.1rem; }
@@ -313,7 +332,18 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
     <div class="wrap">
       <span class="label">About</span>
       <h1 id="about-h">Joshua Mike&#8209;Bamiloye, known as JayMikee</h1>
-      <p class="statement" id="statement">A gospel artist, producer and storyteller from Ibadan, Nigeria. He grew up making music for the church and has spent more than a decade making songs in Yoruba, Pidgin and English that point people toward God.</p>
+      <div class="about-intro">
+        <p class="statement" id="statement">Gospel music, production and visual storytelling — all pointing people towards God.</p>
+        <div class="intro-aside">
+          <span class="intro-index">JAYMIKEE / 01</span>
+          <p>Meet Joshua Mike-Bamiloye: the artist behind the music, shaped by faith and a life immersed in creative ministry.</p>
+        </div>
+      </div>
+      <div class="intro-pillars" aria-label="Creative work">
+        <div><span>01</span><strong>Music</strong><small>Gospel artist</small></div>
+        <div><span>02</span><strong>Production</strong><small>Sound and film</small></div>
+        <div><span>03</span><strong>Storytelling</strong><small>Visual expression</small></div>
+      </div>
     </div>
   </section>
 
