@@ -321,6 +321,38 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
 @media (max-width: 980px) { .path-grid { grid-template-columns: minmax(0, 1fr); } .path-img { position: static; max-width: 420px; } }
 @media (max-width: 980px) { .two { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) { .tl li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Final responsive overrides for the creative-work section.
+   Kept after the base rules so mobile layout wins in the cascade. */
+.intro-pillars { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rules { display: grid; grid-template-columns: minmax(0, 1fr); }
+.rules li {
+  display: grid;
+  grid-template-columns: minmax(150px, 3fr) minmax(0, 9fr);
+  gap: .75rem clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  min-width: 0;
+}
+.rules li h3, .rules li p { min-width: 0; overflow-wrap: anywhere; }
+.rules h3 { font-size: clamp(1.45rem, 2.6vw, 2.2rem); line-height: 1.08; }
+.rules p { max-width: 58ch; font-size: 1.05rem; line-height: 1.6; }
+@media (max-width: 720px) {
+  .intro-pillars { grid-template-columns: minmax(0, 1fr); }
+  .rules { margin-top: 2rem; }
+  .rules li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .45rem;
+    padding: 1.15rem 0;
+  }
+  .rules li h3, .rules li p { grid-column: 1; }
+  .rules h3 { font-size: 1.45rem; }
+  .rules p { font-size: .98rem; line-height: 1.55; }
+}
+@media (max-width: 380px) {
+  .rules h3 { font-size: 1.35rem; }
+  .rules p { font-size: .95rem; }
+}
+
 </style>
 <script>document.documentElement.classList.add('js');</script>
 </head>
@@ -356,7 +388,8 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
       <div class="intro-pillars" aria-label="Creative work">
         <div><span>01</span><strong>Music</strong><small>Gospel artist and producer</small></div>
         <div><span>02</span><strong>Filmmaking</strong><small>Stories brought to the screen</small></div>
-        <div><span>03</span><strong>Storytelling</strong><small>Faith-led stories across media</small></div>
+        <div><span>03</span><strong>Acting</strong><small>Actor in faith-centred productions</small></div>
+        <div><span>04</span><strong>Storytelling</strong><small>Faith-led stories across media</small></div>
       </div>
     </div>
   </section>
@@ -439,6 +472,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
       </div>
       <ul class="rules rv">
         <li><h3>Filmmaking</h3><p>Working within Mount Zion's film ministry, including co-directing <em>Agbara Nla: The Return</em>.</p></li>
+        <li><h3>Acting</h3><p>Bringing characters to life on screen through acting in film and other productions.</p></li>
         <li><h3>Storytelling</h3><p>Building faith-centred stories through music, film and visual narratives.</p></li>
         <li><h3>Comedy skits</h3><p>Bringing humour and everyday experiences into gospel storytelling through projects such as <em>Jay and Josh</em>.</p></li>
       </ul>
