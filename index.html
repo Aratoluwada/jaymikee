@@ -304,7 +304,96 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   .js .rv { opacity: 1; transform: none; }
   .statement .w { color: var(--ink); }
 }
-</style>
+
+/* Homepage structure pass — editorial chapter system */
+.section { position: relative; border-top: 1px solid var(--line); }
+.section::after { content: ""; display: block; position: absolute; bottom: 0; left: 0; right: 0; border-bottom: 1px solid rgba(19,19,19,.10); pointer-events: none; }
+.section.band { border-top-color: var(--ink); }
+.chapter-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, .8fr); gap: 2rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.chapter-head .label { display: block; margin-bottom: 1.1rem; }
+.chapter-head h2 { max-width: 13ch; }
+.chapter-head > p { max-width: 34ch; color: var(--ink-2); border-left: 1px solid var(--line); padding: .35rem 0 .35rem 1.25rem; }
+.sec-head { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.sec-head h2 { margin-top: .65rem; }
+.rel-grid { position: relative; }
+.rel-grid::before { content: "01 / FEATURED RELEASE"; position: absolute; top: -2.6rem; left: 0; color: var(--gold-ink); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+.rel-text { max-width: 540px; }
+.rel-text .meta { padding-block: .9rem; border-block: 1px solid var(--line); font-size: .88rem; }
+.rel-text .body { font-size: 1.05rem; line-height: 1.7; }
+.story-grid { align-items: start; }
+.story-grid > div:first-child { position: relative; }
+.story-grid > div:first-child::before { content: "02 / THE ARTIST"; display: block; margin-bottom: 1rem; color: var(--gold-ink); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+.portrait { border: 1px solid var(--line); padding: .45rem; background: var(--field); }
+.story-grid h2 { max-width: 12ch; }
+.story-copy { max-width: 48ch; margin-top: 1.3rem; color: var(--ink-2); font-size: clamp(1.05rem, 1.5vw, 1.22rem); line-height: 1.8; }
+.story-link, .text-link { display: inline-flex; align-items: center; gap: 1rem; margin-top: 1.7rem; padding-bottom: .45rem; border-bottom: 1px solid var(--ink); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; }
+.story-link span, .text-link span { font-size: 1.15rem; }
+.facts { margin-top: 2rem; }
+#music .sec-head { align-items: end; }
+.album-list { margin-top: 2rem; border-top-width: 1px; }
+.album-row { grid-template-columns: auto minmax(0, 1fr) minmax(100px, auto) 42px; gap: 1rem 1.5rem; padding: 1.15rem .7rem; transition: background .2s ease, padding .2s ease; }
+.album-row:hover { background: rgba(255,255,255,.35); padding-inline: 1rem; }
+.album-row::after { content: "↗"; grid-column: 4; grid-row: 1; justify-self: end; font-size: 1.3rem; color: var(--gold-ink); }
+.album-date { grid-column: 3; grid-row: 1; }
+.album-info h3 { font-size: clamp(1.35rem, 2.5vw, 2rem); }
+.vid-grid { padding-bottom: 3rem; border-bottom: 1px solid var(--line); }
+.screen { border: 1px solid var(--ink); padding: .45rem; background: var(--field); }
+.vid-text { border-left: 1px solid var(--line); padding-left: clamp(1rem, 3vw, 2.5rem); }
+.vid-text h2 { max-width: 9ch; }
+.vid-text p { line-height: 1.75; }
+.strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem; overflow: visible; padding: 2.5rem 0 0; }
+.strip a { min-width: 0; flex: initial; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+.strip .sk { aspect-ratio: 16 / 10; border: 1px solid var(--line); }
+.strip b { font-size: 1.15rem; }
+.strip span.sub { display: block; margin-top: .15rem; font-size: .82rem; }
+.gallery-section { background: var(--paper-2); }
+.gallery-section .chapter-head { margin-bottom: 2rem; }
+.gallery-feature { display: block; position: relative; min-height: clamp(340px, 52vw, 650px); overflow: hidden; color: #fff; text-decoration: none; background: #262522; border: 1px solid var(--ink); }
+.gallery-feature > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; filter: saturate(.78); transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.gallery-feature:hover > img { transform: scale(1.035); }
+.gallery-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,12,12,.82) 0%, rgba(12,12,12,.48) 48%, rgba(12,12,12,.08) 100%), linear-gradient(0deg, rgba(0,0,0,.35), transparent 55%); }
+.gallery-feature-copy { position: absolute; left: clamp(1.4rem, 6vw, 5rem); bottom: clamp(1.5rem, 5vw, 4rem); display: flex; flex-direction: column; align-items: flex-start; max-width: 620px; }
+.gallery-eyebrow { color: #E3B25F; font-size: .7rem; font-weight: 700; letter-spacing: .17em; }
+.gallery-feature-copy strong { display: block; margin-top: 1rem; font-family: var(--display); font-size: clamp(2.8rem, 7vw, 6.5rem); line-height: .92; letter-spacing: -.055em; }
+.gallery-action { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: min(100%, 310px); margin-top: 2rem; padding: .9rem 0; border-top: 1px solid rgba(255,255,255,.65); border-bottom: 1px solid rgba(255,255,255,.65); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
+.gallery-action span { color: #E3B25F; font-size: 1.35rem; }
+.gallery-index { position: absolute; top: 1.5rem; right: 1.5rem; font-size: .7rem; letter-spacing: .15em; color: rgba(255,255,255,.8); }
+.book-grid { align-items: stretch; }
+.book-grid > div:first-child { padding: clamp(1.3rem, 3vw, 2.4rem); border: 1px solid var(--line); background: rgba(255,255,255,.22); }
+.book-grid form { padding: clamp(1.3rem, 3vw, 2.4rem); border: 1px solid var(--line); background: var(--field); }
+.book-grid .intro { font-size: 1.05rem; line-height: 1.75; }
+.book-grid .direct { padding-top: 1rem; border-top: 1px solid var(--line); }
+.book-grid .laugh { max-width: 100%; aspect-ratio: 16 / 9; }
+@media (max-width: 760px) {
+  .section { padding-block: 4rem; }
+  .chapter-head { grid-template-columns: 1fr; gap: 1rem; }
+  .chapter-head > p { max-width: 38ch; }
+  .rel-grid { padding-top: 1rem; }
+  .rel-grid::before { top: -1.4rem; }
+  .story-grid { gap: 2rem; }
+  .story-grid > div:first-child { max-width: 360px; }
+  .album-row { grid-template-columns: 64px minmax(0,1fr) 28px; gap: .8rem; padding: .9rem 0; }
+  .album-cover { width: 64px; }
+  .album-date { grid-column: 2; grid-row: 2; font-size: .78rem; }
+  .album-row::after { grid-column: 3; grid-row: 1 / span 2; align-self: center; }
+  .album-info h3 { font-size: 1.15rem; }
+  .album-sub { font-size: .8rem; }
+  .vid-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .vid-text { border-left: 0; border-top: 1px solid var(--line); padding: 1.5rem 0 0; }
+  .vid-text h2 { max-width: 14ch; }
+  .strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding-top: 1.5rem; }
+  .strip b { font-size: 1rem; }
+  .gallery-feature { min-height: 440px; }
+  .gallery-shade { background: linear-gradient(90deg, rgba(12,12,12,.72), rgba(12,12,12,.16)), linear-gradient(0deg, rgba(0,0,0,.45), transparent 65%); }
+  .gallery-feature-copy strong { font-size: clamp(2.8rem, 12vw, 4.5rem); }
+  .book-grid { grid-template-columns: 1fr; gap: 1rem; }
+}
+@media (max-width: 420px) {
+  .strip { grid-template-columns: 1fr; }
+  .gallery-feature { min-height: 390px; }
+  .gallery-feature-copy { right: 1.25rem; }
+}
+\n</style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js');</script>
@@ -356,7 +445,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
     <div class="wrap rel-grid">
       <div class="disc-slot" id="discSlot" role="img" aria-label="A spinning vinyl record labelled Agbara Nla"><div class="sk-disc"></div></div>
       <div class="rel-text rv">
-        <span class="label">Latest album</span>
+        <span class="label">01 / Featured release</span>
         <h2 id="rel-h">Agbara Nla: The Return</h2>
         <div class="meta"><span>8-track album</span><span>Released December 2026</span></div>
         <p class="body">Agbara Nla: The Return is JayMikee’s newest album, eight songs with no guest artists, including Drums of War, Niwaju Oluwa, Lamgba and Ilu Ogun.</p>
@@ -376,13 +465,13 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
       </div>
       <div>
         <h2 id="story-h" class="rv">The artist behind the sound</h2>
-        <p class="statement" id="statement">JayMikee is a Nigerian gospel artist and creative storyteller. His work moves between worship songs, production and visual storytelling, with one aim: to point people toward God.</p>
+        <p class="story-copy" id="statement">JayMikee is a Nigerian gospel artist whose work moves between worship, music production and visual storytelling. At the heart of it all is one purpose: to create work that points people toward God.</p>
         <ul class="facts rv">
           <li><span>Real name</span><span>Joshua Mike-Bamiloye</span></li>
           <li><span>Sound</span><span>Contemporary African gospel</span></li>
           <li><span>Work</span><span>Music, production, visual storytelling</span></li>
         </ul>
-        <p class="draft">Draft copy. Replace with the approved biography and milestones.</p>
+        <a class="text-link story-link" href="about.html">READ THE FULL STORY <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </section>
@@ -482,29 +571,28 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
     </div>
   </section>
 
-  <section class="section" id="gallery" aria-labelledby="gal-h">
+  <section class="section gallery-section" id="gallery" aria-labelledby="gal-h">
     <div class="wrap">
-      <div class="sec-head rv">
-        <h2 id="gal-h">Gallery</h2>
-        <a class="btn btn-line" href="gallery.html">Open the gallery</a>
+      <div class="chapter-head rv">
+        <div><span class="label">05 / The visual archive</span><h2 id="gal-h">Moments beyond the music.</h2></div>
+        <p>On stage, behind the scenes and in the quiet moments in between.</p>
       </div>
-      <div class="gallery">
-        <figure class="gal rv" style="--d:0.00s"><div class="sk" style="aspect-ratio:480/640"><img src="img/portrait.jpg" alt="JayMikee in an olive polo shirt, hand at his chin" loading="lazy" width="480" height="640"></div></figure>
-        <figure class="gal rv" style="--d:0.06s"><div class="sk" style="aspect-ratio:619/495"><img src="img/live.jpg" alt="JayMikee singing into a microphone on stage" loading="lazy" width="619" height="495"></div></figure>
-        <figure class="gal rv" style="--d:0.12s"><div class="sk" style="aspect-ratio:815/1000"><img src="img/hero.jpg" alt="JayMikee in a white shirt, hands clasped" loading="lazy" width="815" height="1000"></div></figure>
-        <figure class="gal rv" style="--d:0.18s"><div class="sk" style="aspect-ratio:554/554"><img src="img/laugh.jpg" alt="JayMikee laughing in black and white" loading="lazy" width="554" height="554"></div></figure>
-        <figure class="gal rv" style="--d:0.00s"><div class="sk" style="aspect-ratio:815/1000"><img src="img/hero.jpg" alt="JayMikee in a white shirt, looking at the camera" loading="lazy" width="815" height="1000"></div></figure>
-        <figure class="gal rv" style="--d:0.06s"><div class="sk" style="aspect-ratio:480/640"><img src="img/portrait.jpg" alt="JayMikee in an olive polo shirt" loading="lazy" width="480" height="640"></div></figure>
-        <figure class="gal rv" style="--d:0.12s"><div class="sk" style="aspect-ratio:554/554"><img src="img/laugh.jpg" alt="JayMikee laughing, close portrait" loading="lazy" width="554" height="554"></div></figure>
-        <figure class="gal rv" style="--d:0.18s"><div class="sk" style="aspect-ratio:619/495"><img src="img/live.jpg" alt="JayMikee on stage with a microphone" loading="lazy" width="619" height="495"></div></figure>
-      </div>
+      <a class="gallery-feature rv" href="gallery.html" aria-label="Explore the full JayMikee gallery">
+        <img src="img/live.jpg" alt="JayMikee performing live on stage" loading="lazy" width="619" height="495">
+        <span class="gallery-shade"></span>
+        <span class="gallery-feature-copy">
+          <span class="gallery-eyebrow">PHOTOGRAPHS · LIVE MOMENTS · PORTRAITS</span>
+          <strong>Inside the world<br>of JayMikee.</strong>
+          <span class="gallery-action">EXPLORE THE GALLERY <span aria-hidden="true">↗</span></span>
+        </span>
+        <span class="gallery-index">JM / 05</span>
+      </a>
     </div>
   </section>
-
   <section class="section band" id="invite" aria-labelledby="inv-h">
     <div class="wrap book-grid">
       <div class="rv">
-        <span class="label">Booking and enquiries</span>
+        <span class="label">06 / Booking and enquiries</span>
         <h2 id="inv-h">Invite<br>JayMikee</h2>
         <p class="intro">For worship gatherings, concerts, conferences, media and collaborations. Tell us about your event and the team will reply.</p>
         <p class="direct">Booking email to be confirmed.</p>
