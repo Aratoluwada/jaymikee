@@ -395,7 +395,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
 }
 
 /* Page hero: full-bleed photo, flat dark scrim, big title that rises in, tagline under it */
-.phero { position: relative; isolation: isolate; overflow: clip; min-height: min(78svh, 720px); display: flex; align-items: flex-end; padding: calc(68px + 4rem) 0 clamp(2.5rem, 6vw, 4.5rem); background: var(--ink); color: var(--paper); }
+.phero { position: relative; isolation: isolate; overflow: clip; min-height: min(78svh, 720px); display: flex; align-items: center; padding: calc(68px + 3rem) 0 clamp(4rem, 9vw, 7rem); background: var(--ink); color: var(--paper); }
 .phero-bg { position: absolute; inset: 0; z-index: -2; background: #2a2a2a; }
 .phero-bg::before { background: #2a2a2a; }
 .phero-bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -414,7 +414,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
 @keyframes ph-rise { from { transform: translateY(105%); } }
 @keyframes ph-up { from { opacity: 0; transform: translateY(14px); } }
 @media (prefers-reduced-motion: reduce) { .phero .label, .phero .ln > span, .phero-tag, .phero-act { animation: none; } }
-@media (max-width: 720px) { .phero { min-height: 68svh; padding-top: calc(68px + 2.5rem); } .phero h1 { max-width: 11ch; } .phero-act .btn { flex: 1 1 100%; } }
+@media (max-width: 720px) { .phero { min-height: 68svh; padding-top: calc(68px + 2rem); padding-bottom: 4.5rem; } .phero h1 { max-width: 11ch; } .phero-act .btn { flex: 1 1 100%; } }
 </style>
 </head>
 <body>
