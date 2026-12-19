@@ -393,6 +393,10 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   .gallery-feature { min-height: 390px; }
   .gallery-feature-copy { right: 1.25rem; }
 }
+.more-wrap { margin-top: 2rem; }
+.album-list.collapsed .album-row:nth-child(n+5) { display: none; }
+.strip.collapsed a:nth-child(n+4) { display: none; }
+@media (max-width: 720px) { .strip.collapsed a:nth-child(n+3) { display: none; } }
 </style>
 </head>
 <body>
@@ -543,6 +547,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
           <time class="album-date" datetime="2016-03-29">29 Mar 2016</time>
         </li>
       </ol>
+      <div class="more-wrap"><button class="btn btn-line more-btn" type="button" data-target="album-list" aria-expanded="false" hidden>See more albums</button></div>
     </div>
   </section>
 
@@ -568,6 +573,7 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
         <a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener"><div class="vt"><div class="sk"><img src="img/live.jpg" alt="" loading="lazy" width="619" height="495"></div></div><b>The Train</b><span class="sub">Watch on YouTube</span></a>
         <a href="https://www.youtube.com/@Jaymikee" target="_blank" rel="noopener"><div class="vt"><div class="sk"><img src="img/hero.jpg" alt="" loading="lazy" width="619" height="495"></div></div><b>Oruko Jesu</b><span class="sub">Watch on YouTube</span></a>
       </div>
+      <div class="more-wrap"><button class="btn btn-line more-btn" type="button" data-target="strip" aria-expanded="false" hidden>See more videos</button></div>
     </div>
   </section>
 
@@ -650,6 +656,19 @@ footer { background: var(--paper-2); border-top: 1px solid var(--line); padding-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
+
+  /* see more / show less */
+  document.querySelectorAll('.more-btn').forEach(function (b) {
+    var list = document.querySelector('.' + b.dataset.target), word = b.dataset.target === 'strip' ? 'videos' : 'albums';
+    if (!list) return;
+    list.classList.add('collapsed'); b.hidden = false;
+    b.addEventListener('click', function () {
+      var open = list.classList.toggle('collapsed') === false;
+      b.setAttribute('aria-expanded', String(open));
+      b.textContent = open ? 'Show less' : 'See more ' + word;
+      if (!open) { var sec = list.closest('section'); if (sec) sec.scrollIntoView({ block: 'start' }); }
+    });
+  });
 
   /* menu */
   var nav = $('nav'), btn = $('menuBtn');
