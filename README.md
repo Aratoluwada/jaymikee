@@ -15,9 +15,7 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 **Turn on the booking form.** Put the address in `bookingEmail` in `js/config.js`. Send one test enquiry, then click Activate in the email FormSubmit sends to that address. Until then, the form copies the enquiry for the visitor to send on Instagram.
 
-**Add a missing album cover.** Save a square JPG (640 x 640 or larger) with one of these names. The gold title sleeve disappears by itself.
-- `img/covers/agbara-nla-the-return.jpg`
-- `img/covers/under-siege.jpg`
+**Add or replace an album cover.** Save a square JPG (640 x 640 or larger) in `img/covers/`. If a cover file is missing, a gold sleeve with the album title shows instead.
 
 **Change photos.** Replace a file in `img/`, or edit the list in `gallery.html`. Write each photo once per row; the script repeats it.
 
