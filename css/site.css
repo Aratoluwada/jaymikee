@@ -88,9 +88,14 @@ h2 { font-weight: 700; font-size: clamp(2.2rem, 4.8vw, 4rem); letter-spacing: -.
 html:not(.js) .menu { position: static; }
 @media (max-width: 520px) {
   .wordmark { font-size: 1.5rem; }
-  .nav-soc a { width: 34px; }
+  .nav-soc { align-items: center; }
+  .nav-soc a { width: 32px; }
   .nav-soc svg { width: 17px; height: 17px; }
-  .menu-btn { width: 44px; margin-left: 0; }
+  .nav-soc::after { content: ""; width: 1px; height: 22px; margin: 0 5px 0 9px; background: var(--line); }
+  .menu-btn { width: 44px; height: 44px; margin-left: 0; }
+  .menu-btn span { width: 24px; height: 2px; }
+  .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+  .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 }
 
 /* Heroes. On wide screens the photo stands on the right and its own backdrop colour (--tone)
