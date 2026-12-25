@@ -152,6 +152,41 @@
     });
   }
 
+  /* Album scene. Scrolling moves the sleeve from the middle of the screen to its place on the left,
+     then slides the record out of it. */
+  var scene = one('.scene'), spinDisc = null, out = 1;
+  if (scene && !reduce && 'IntersectionObserver' in window) {
+    var stage = one('.stage', scene), jacket = one('.record', scene), sleeve = one('.sleeve', scene), at = null, onScreen = false;
+    var clamp = function (v) { return Math.min(1, Math.max(0, v)); };
+    var part = function (v, from, to) { v = clamp((v - from) / (to - from)); return v * v * (3 - 2 * v); };
+    var target = function () {
+      var top = scene.getBoundingClientRect().top;
+      if (getComputedStyle(stage).position === 'sticky') return clamp((stage.getBoundingClientRect().top - top) / ((scene.offsetHeight - stage.offsetHeight) * .9));
+      /* phones and tablets: from the lower part of the screen to just above the middle */
+      var mid = top + jacket.offsetTop + jacket.offsetHeight / 2;
+      return clamp((innerHeight * .72 - mid) / (innerHeight * .36));
+    };
+    var play = function () {
+      if (!onScreen) return;
+      var to = target();
+      at = at === null ? to : Math.abs(to - at) < .0005 ? to : at + (to - at) * .14;
+      /* a very short, wide window has no room for the move, so only the record slides out */
+      var still = innerWidth > 980 && getComputedStyle(stage).position !== 'sticky';
+      var away = still ? 0 : 1 - part(at, 0, .5);
+      var centre = d.documentElement.clientWidth / 2 - (stage.getBoundingClientRect().left + jacket.offsetLeft + sleeve.offsetWidth / 2);
+      out = part(at, .46, 1);
+      jacket.style.transform = 'translateX(' + (centre * away).toFixed(1) + 'px)';
+      scene.style.setProperty('--out', out.toFixed(4));
+      scene.style.setProperty('--text', part(at, .28, .6).toFixed(3));
+      if (spinDisc) spinDisc();
+      requestAnimationFrame(play);
+    };
+    new IntersectionObserver(function (es) {
+      var was = onScreen; onScreen = es[es.length - 1].isIntersecting;
+      if (onScreen && !was) { at = null; play(); }
+    }, { rootMargin: '80px' }).observe(scene);
+  }
+
   /* 3D record: Three.js loads only when the record is close to the screen */
   var rec = one('.record');
   if (rec && 'IntersectionObserver' in window) {
@@ -193,7 +228,7 @@
       [[0, 0], [.07, .34], [.14, 0], [.5, 0], [.57, .26], [.64, 0], [1, 0]].forEach(function (p) { g.addColorStop(p[0], 'rgba(255,255,255,' + p[1] + ')'); });
       x.fillStyle = g; x.beginPath(); x.arc(C, C, 500, 0, TAU); x.arc(C, C, 178, 0, TAU, true); x.fill();
     });
-    var scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50), H = 2;
+    var world = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, .1, 50), H = 2;
     cam.position.z = H / 2 / Math.tan(T.MathUtils.degToRad(15));
     var tilt = new T.Group(), disc = new T.Group(), R = .9;
     var edge = new T.Mesh(new T.CylinderGeometry(R, R, .03, 128, 1, true), new T.MeshBasicMaterial({ color: 0x2a2a2a }));
@@ -201,35 +236,29 @@
     var top = new T.Mesh(new T.CircleGeometry(R, 128), new T.MeshBasicMaterial({ map: face })); top.position.z = .015;
     var hole = new T.Mesh(new T.CircleGeometry(.022, 32), new T.MeshBasicMaterial({ color: 0xE9E7E2 })); hole.position.z = .017;
     var light = new T.Mesh(new T.CircleGeometry(R, 128), new T.MeshBasicMaterial({ map: sheen, transparent: true, depthWrite: false })); light.position.z = .02;
-    disc.add(edge, top, hole); tilt.add(disc, light); scene.add(tilt);
+    disc.add(edge, top, hole); tilt.add(disc, light); world.add(tilt);
     rec.insertBefore(canvas, rec.firstChild); rec.classList.add('gl');
 
-    var ratio = 1.5, px = 0, py = 0, seen = true, last = scrollY;
+    var ratio = 1.5, px = 0, py = 0, last = scrollY;
     function size() {
       var w = rec.clientWidth, h = rec.clientHeight; ratio = w / h;
       r.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); r.setSize(w, h, false); cam.aspect = ratio; cam.updateProjectionMatrix(); draw();
     }
     function draw() {
-      var b = rec.getBoundingClientRect();
-      /* slides out of the sleeve as the section scrolls up the screen */
-      var p = reduce ? 1 : Math.min(1, Math.max(0, (innerHeight - b.top) / (innerHeight * .75)));
-      p = p * p * (3 - 2 * p);
       var right = ratio - R - .07, hidden = -ratio + 1;
-      tilt.position.x = hidden + (right - hidden) * p;
+      tilt.position.x = hidden + (right - hidden) * out;
       tilt.rotation.y += ((-.16 + px * .3) - tilt.rotation.y) * .08;
       tilt.rotation.x += (py * .25 - tilt.rotation.x) * .08;
-      r.render(scene, cam);
+      r.render(world, cam);
     }
-    function loop() {
-      if (!seen) return;
+    function spin() {
       disc.rotation.z -= .012 + Math.min(.12, Math.abs(scrollY - last) * .002); last = scrollY;
-      draw(); requestAnimationFrame(loop);
+      draw();
     }
     size(); addEventListener('resize', size);
     if (reduce) return;
     rec.addEventListener('pointermove', function (e) { var b = rec.getBoundingClientRect(); px = (e.clientX - b.left) / b.width * 2 - 1; py = (e.clientY - b.top) / b.height * 2 - 1; });
     rec.addEventListener('pointerleave', function () { px = py = 0; });
-    new IntersectionObserver(function (es) { var was = seen; seen = es[es.length - 1].isIntersecting; if (seen && !was) loop(); }).observe(rec);
-    loop();
+    spinDisc = spin;
   }
 })();
