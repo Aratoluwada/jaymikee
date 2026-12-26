@@ -1,6 +1,6 @@
 # JayMikee (demo website)
 
-> Demo website for JayMikee (Joshua Mike-Bamiloye), a Nigerian gospel artist, producer and filmmaker. This is not his official site.
+> Demo website for JayMikee (Joshua Mike-Bamiloye), a Nigerian gospel artist, producer and filmmaker. This is not his official site yet.
 
 ## Pages
 
