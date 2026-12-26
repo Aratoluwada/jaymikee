@@ -97,8 +97,8 @@
     pause.textContent = one('.rows').classList.toggle('paused') ? 'Play the rows' : 'Pause the rows';
   });
 
-  /* Background music. It starts when the visitor scrolls, or at their first tap, click or key press:
-     browsers refuse to play sound before one of those. It carries on from page to page. */
+  /* Background music. It starts as the page opens. If the browser blocks sound for a new visitor, it starts
+     at their first scroll, tap, click or key press instead. It carries on from page to page. */
   var stopMusic = function () {};
   (function () {
     var songs = (window.SITE && window.SITE.music) || [];
@@ -115,7 +115,7 @@
     if (song === null) { song = (parseInt(get(local, 'music-last'), 10) + 1) || 0; put(local, 'music-last', song % songs.length); }
     pick(+song);
     b.type = 'button'; b.className = 'music';
-    b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-name"></span>';
+    b.innerHTML = '<span class="music-icon" aria-hidden="true"></span><span class="music-name"></span>';
     d.body.appendChild(b);
     function show() {
       var on = !a.paused;
@@ -150,8 +150,8 @@
       if (go) a.play().catch(function () { wanted = false; arm(); });
     });
     b.addEventListener('click', function () {
-      if (a.paused) { put(local, 'music', 'on'); start(); }
-      else { wanted = false; disarm(); put(local, 'music', 'off'); a.pause(); }
+      if (a.paused) { put(tab, 'music', 'on'); start(); }
+      else { wanted = false; disarm(); put(tab, 'music', 'off'); a.pause(); }
     });
     stopMusic = function () { wanted = false; disarm(); a.pause(); };
     addEventListener('pagehide', function () { put(tab, 'music-at', a.currentTime); });
@@ -160,7 +160,8 @@
       if (d.hidden) { resume = !a.paused; wanted = false; a.pause(); } else if (resume) start();
     });
     show();
-    if (get(local, 'music') !== 'off') { arm(); if (get(tab, 'music-at') > 0) start(); }
+    /* a pause lasts for this visit; the next visit starts with music again */
+    if (get(tab, 'music') !== 'off') { arm(); start(); }
   })();
 
   /* Booking form */

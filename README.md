@@ -15,7 +15,7 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 **Turn on the booking form.** Put the address in `bookingEmail` in `js/config.js`. Send one test enquiry, then click Activate in the email FormSubmit sends to that address. Until then, the form copies the enquiry for the visitor to send on Instagram.
 
-**Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Keep clips to about a minute and under 1 MB. Music starts on scroll where the browser allows it, otherwise at the first tap, click or key press.
+**Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Compress songs to about 96 kbps first. Music starts as the site opens where the browser allows it, otherwise at the first scroll, tap, click or key press.
 
 **Add or replace an album cover.** Save a square JPG (640 x 640 or larger) in `img/covers/`. If a cover file is missing, a gold sleeve with the album title shows instead.
 
