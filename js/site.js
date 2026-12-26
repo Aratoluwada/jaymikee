@@ -64,6 +64,7 @@
     a.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
+      stopMusic();
       var f = d.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&rel=0';
       f.title = a.dataset.name;
@@ -95,6 +96,60 @@
   if (pause) pause.addEventListener('click', function () {
     pause.textContent = one('.rows').classList.toggle('paused') ? 'Play the rows' : 'Pause the rows';
   });
+
+  /* Background music. It starts when the visitor scrolls, or at their first tap, click or key press:
+     browsers refuse to play sound before one of those. It carries on from page to page. */
+  var stopMusic = function () {};
+  (function () {
+    var cfg = window.SITE || {};
+    if (!cfg.music) return;
+    var get = function (st, k) { try { return st.getItem(k); } catch (e) { return null; } };
+    var put = function (st, k, v) { try { st.setItem(k, v); } catch (e) {} };
+    var local, tab;
+    try { local = window.localStorage; tab = window.sessionStorage; } catch (e) {}
+    var a = new Audio(), b = d.createElement('button'), name = cfg.musicTitle || 'music', fade = 0, busy = false, wanted = false;
+    a.preload = 'none'; a.loop = true; a.src = cfg.music;
+    b.type = 'button'; b.className = 'music';
+    b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-name"></span>';
+    d.body.appendChild(b);
+    function show() {
+      var on = !a.paused;
+      b.classList.toggle('on', on);
+      one('.music-name', b).textContent = on ? name : 'Play music';
+      b.setAttribute('aria-label', on ? 'Pause music: ' + name : 'Play music: ' + name);
+    }
+    function start() {
+      if (busy || !a.paused) return;
+      busy = true;
+      var from = parseFloat(get(tab, 'music-at'));
+      if (from && a.currentTime < .1) a.currentTime = from;
+      a.volume = .03;
+      a.play().then(function () {
+        disarm(); wanted = true;
+        clearInterval(fade);
+        fade = setInterval(function () { a.volume = Math.min(.6, a.volume + .03); if (a.volume >= .6) clearInterval(fade); }, 100);
+      }, function () {}).then(function () { busy = false; });
+    }
+    function first(e) { if (!b.contains(e.target) && !(e.target.closest && e.target.closest('[data-yt]'))) start(); }
+    var gestures = ['pointerup', 'click', 'keydown'];
+    function arm() { addEventListener('scroll', start, { passive: true }); gestures.forEach(function (g) { d.addEventListener(g, first); }); }
+    function disarm() { removeEventListener('scroll', start); gestures.forEach(function (g) { d.removeEventListener(g, first); }); }
+    a.addEventListener('play', show);
+    a.addEventListener('pause', function () { clearInterval(fade); show(); if (wanted && !d.hidden) { wanted = false; arm(); } });
+    a.addEventListener('error', function () { disarm(); b.remove(); });
+    b.addEventListener('click', function () {
+      if (a.paused) { put(local, 'music', 'on'); start(); }
+      else { wanted = false; disarm(); put(local, 'music', 'off'); a.pause(); }
+    });
+    stopMusic = function () { wanted = false; disarm(); a.pause(); };
+    addEventListener('pagehide', function () { put(tab, 'music-at', a.currentTime); });
+    var resume = false;
+    d.addEventListener('visibilitychange', function () {
+      if (d.hidden) { resume = !a.paused; wanted = false; a.pause(); } else if (resume) start();
+    });
+    show();
+    if (get(local, 'music') !== 'off') { arm(); if (get(tab, 'music-at') > 0) start(); }
+  })();
 
   /* Booking form */
   var form = one('#enquiry');
