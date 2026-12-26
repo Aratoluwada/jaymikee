@@ -98,7 +98,7 @@
   });
 
   /* Background music. It starts as the page opens. If the browser blocks sound for a new visitor, it starts
-     at their first scroll, tap, click or key press instead. It carries on from page to page. */
+     when they tap Enter on the welcome screen, which only appears if sound was blocked. It carries on from page to page. */
   var stopMusic = function () {};
   (function () {
     var songs = (window.SITE && window.SITE.music) || [];
@@ -107,7 +107,7 @@
     var put = function (st, k, v) { try { st.setItem(k, v); } catch (e) {} };
     var local, tab;
     try { local = window.localStorage; tab = window.sessionStorage; } catch (e) {}
-    var a = new Audio(), b = d.createElement('button'), name = '', now = 0, broken = 0, fade = 0, busy = false, wanted = false;
+    var a = new Audio(), b = d.createElement('button'), name = '', now = 0, broken = 0, fade = 0, wanted = false;
     a.preload = 'none';
     function pick(i) { now = ((i || 0) + songs.length) % songs.length; name = songs[now].title; a.src = songs[now].file; put(tab, 'music-song', now); }
     /* a new visit opens with the next song in the list; moving between pages keeps the current one */
@@ -123,9 +123,8 @@
       one('.music-name', b).textContent = on ? name : 'Play music';
       b.setAttribute('aria-label', on ? 'Pause music: ' + name : 'Play music: ' + name);
     }
-    function start() {
-      if (busy || !a.paused) return;
-      busy = true;
+    function start(blocked) {
+      if (!a.paused) return;
       var from = parseFloat(get(tab, 'music-at'));
       if (from && a.currentTime < .1) a.currentTime = from;
       a.volume = .03;
@@ -133,10 +132,10 @@
         disarm(); wanted = true;
         clearInterval(fade);
         fade = setInterval(function () { a.volume = Math.min(.6, a.volume + .03); if (a.volume >= .6) clearInterval(fade); }, 100);
-      }, function () {}).then(function () { busy = false; });
+      }, function (e) { if (e && e.name === 'NotAllowedError' && typeof blocked === 'function') blocked(); });
     }
-    function first(e) { if (!b.contains(e.target) && !(e.target.closest && e.target.closest('[data-yt]'))) start(); }
-    var gestures = ['pointerup', 'click', 'keydown'];
+    function first(e) { if (!b.contains(e.target) && !(e.target.closest && e.target.closest('.welcome')) && !(e.target.closest && e.target.closest('[data-yt]'))) start(); }
+    var gestures = ['touchend', 'pointerup', 'click', 'keydown'];
     function arm() { addEventListener('scroll', start, { passive: true }); gestures.forEach(function (g) { d.addEventListener(g, first); }); }
     function disarm() { removeEventListener('scroll', start); gestures.forEach(function (g) { d.removeEventListener(g, first); }); }
     a.addEventListener('play', show);
@@ -160,8 +159,25 @@
       if (d.hidden) { resume = !a.paused; wanted = false; a.pause(); } else if (resume) start();
     });
     show();
-    /* a pause lasts for this visit; the next visit starts with music again */
-    if (get(tab, 'music') !== 'off') { arm(); start(); }
+    /* browsers only allow sound after a tap, so ask for one with a welcome screen, once per visit */
+    function welcome() {
+      if (get(tab, 'welcomed') || one('.plain')) return;
+      var w = d.createElement('dialog');
+      if (!w.showModal) return;
+      w.className = 'welcome'; w.tabIndex = -1; w.setAttribute('autofocus', ''); w.setAttribute('aria-label', 'Welcome');
+      w.innerHTML = '<img src="img/hero.jpg" alt=""><div class="welcome-in"><p class="welcome-name">JayMikee</p><p>Music that points hearts to God.</p>' +
+        '<button type="button" class="btn btn-solid" data-enter>Enter with music</button><button type="button" class="quiet">Enter without music</button>' +
+        '<p class="welcome-note">This is a demo website, not JayMikee\'s official site.</p></div>';
+      d.body.appendChild(w);
+      one('[data-enter]', w).addEventListener('click', function () { start(); w.close(); });
+      one('.quiet', w).addEventListener('click', function () { disarm(); put(tab, 'music', 'off'); w.close(); });
+      w.addEventListener('close', function () { put(tab, 'welcomed', '1'); w.remove(); });
+      w.showModal();
+    }
+    /* a pause lasts while moving between pages; opening or refreshing the site starts the music again */
+    var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (visit && visit.type === 'reload') { put(tab, 'music', 'on'); try { tab.removeItem('welcomed'); } catch (e) {} }
+    if (get(tab, 'music') !== 'off') { arm(); start(welcome); }
   })();
 
   /* Booking form */
