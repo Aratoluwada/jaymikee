@@ -148,7 +148,7 @@ html:not(.js) .menu { position: static; }
 @keyframes slide { to { transform: translateX(-50%); } }
 html:not(.js) .row { overflow-x: auto; }
 .strip .sk { flex: none; height: clamp(210px, 27vw, 380px); aspect-ratio: 4 / 5; }
-.strip img { object-position: 50% 20%; }
+.strip img { object-position: 50% 4%; }
 
 /* Featured release: a record sleeve with a 3D vinyl sliding out of it */
 .release { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: var(--gap); align-items: center; }
@@ -165,7 +165,7 @@ html:not(.js) .row { overflow-x: auto; }
 .songs li::before { content: counter(s); color: var(--gold-ink); font-weight: 600; min-width: 1ch; }
 /* The scene: on wide screens it holds still while the sleeve moves left and the record comes out.
    --hold is how much scrolling that takes. */
-.scene { position: relative; --hold: 90vh; }
+.scene { position: relative; overflow-x: clip; --hold: 90vh; }
 .land { position: absolute; top: 0; }
 .js .record { position: relative; z-index: 1; will-change: transform; }
 @media (min-width: 981px) and (min-height: 580px) and (prefers-reduced-motion: no-preference) {
@@ -234,7 +234,7 @@ h2 + .prose p:first-child, .prose > p:first-child { margin-top: 1.6rem; }
 .years b { font: 700 1.4rem/1.2 var(--display); letter-spacing: -.025em; }
 .years-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: var(--gap); align-items: start; }
 .years-grid .sk { aspect-ratio: 3 / 4; position: sticky; top: calc(var(--nav) + 24px); }
-.years-grid img { object-position: 42% 50%; }
+.years-grid img { object-position: 48% 50%; }
 @media (max-width: 860px) { .years-grid { grid-template-columns: minmax(0, 1fr); } .years-grid .sk { position: relative; top: 0; aspect-ratio: 5 / 4; } }
 @media (max-width: 520px) { .years li { grid-template-columns: 1fr; } }
 
