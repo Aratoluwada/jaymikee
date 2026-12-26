@@ -101,14 +101,19 @@
      browsers refuse to play sound before one of those. It carries on from page to page. */
   var stopMusic = function () {};
   (function () {
-    var cfg = window.SITE || {};
-    if (!cfg.music) return;
+    var songs = (window.SITE && window.SITE.music) || [];
+    if (!songs.length) return;
     var get = function (st, k) { try { return st.getItem(k); } catch (e) { return null; } };
     var put = function (st, k, v) { try { st.setItem(k, v); } catch (e) {} };
     var local, tab;
     try { local = window.localStorage; tab = window.sessionStorage; } catch (e) {}
-    var a = new Audio(), b = d.createElement('button'), name = cfg.musicTitle || 'music', fade = 0, busy = false, wanted = false;
-    a.preload = 'none'; a.loop = true; a.src = cfg.music;
+    var a = new Audio(), b = d.createElement('button'), name = '', now = 0, broken = 0, fade = 0, busy = false, wanted = false;
+    a.preload = 'none';
+    function pick(i) { now = ((i || 0) + songs.length) % songs.length; name = songs[now].title; a.src = songs[now].file; put(tab, 'music-song', now); }
+    /* a new visit opens with the next song in the list; moving between pages keeps the current one */
+    var song = get(tab, 'music-song');
+    if (song === null) { song = (parseInt(get(local, 'music-last'), 10) + 1) || 0; put(local, 'music-last', song % songs.length); }
+    pick(+song);
     b.type = 'button'; b.className = 'music';
     b.innerHTML = '<span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span class="music-name"></span>';
     d.body.appendChild(b);
@@ -135,8 +140,15 @@
     function arm() { addEventListener('scroll', start, { passive: true }); gestures.forEach(function (g) { d.addEventListener(g, first); }); }
     function disarm() { removeEventListener('scroll', start); gestures.forEach(function (g) { d.removeEventListener(g, first); }); }
     a.addEventListener('play', show);
-    a.addEventListener('pause', function () { clearInterval(fade); show(); if (wanted && !d.hidden) { wanted = false; arm(); } });
-    a.addEventListener('error', function () { disarm(); b.remove(); });
+    a.addEventListener('pause', function () { clearInterval(fade); show(); if (wanted && !d.hidden && !a.ended) { wanted = false; arm(); } });
+    function next() { put(tab, 'music-at', 0); pick(now + 1); }
+    a.addEventListener('ended', function () { next(); a.play().catch(function () { wanted = false; arm(); show(); }); });
+    a.addEventListener('playing', function () { broken = 0; });
+    a.addEventListener('error', function () {
+      if (++broken >= songs.length) { disarm(); b.remove(); return; }
+      var go = wanted; next(); show();
+      if (go) a.play().catch(function () { wanted = false; arm(); });
+    });
     b.addEventListener('click', function () {
       if (a.paused) { put(local, 'music', 'on'); start(); }
       else { wanted = false; disarm(); put(local, 'music', 'off'); a.pause(); }

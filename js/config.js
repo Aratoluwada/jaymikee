@@ -5,12 +5,14 @@
    enquiry triggers a confirmation email to that address: open it and click
    "Activate". Until then, visitors copy their enquiry and send it on Instagram.
 
-   music: background music. Put an MP3 in the audio folder, then write its path and
-   title here, for example  music: 'audio/agbara.mp3', musicTitle: 'Agbara'
-   Leave music empty to switch the feature off. */
+   music: background songs, played one after the other. To add one, put the MP3 in the
+   audio folder and add a line below. Empty the list to switch the music off. */
 window.SITE = {
   bookingEmail: '',
-  music: '',
-  musicTitle: '',
+  music: [
+    { file: 'audio/agbara.mp3', title: 'Agbara' },
+    { file: 'audio/brand-new-day.mp3', title: 'Brand New Day' },
+    { file: 'audio/standing-remix.mp3', title: 'Standing (Remix)' }
+  ],
   instagram: 'https://www.instagram.com/jay_mikee/'
 };
