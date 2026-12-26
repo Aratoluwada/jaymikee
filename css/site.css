@@ -98,6 +98,13 @@ html:not(.js) .menu { position: static; }
   .menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 }
 
+/* Demo notice under the navbar. To remove it, delete the <aside class="demo"> line in each page. */
+.demo { margin-top: var(--nav); background: var(--gold); color: var(--ink); font-size: .95rem; line-height: 1.4; text-align: center; }
+.demo p { padding-block: .6rem; text-wrap: balance; }
+@media (max-width: 520px) { .demo { font-size: .84rem; } .demo p { padding-inline: 8px; } }
+.demo ~ main .hero { margin-top: 0; }
+.demo ~ .plain { padding-top: clamp(3rem, 7vw, 5.5rem); }
+
 /* Heroes. On wide screens the photo stands on the right and its own backdrop colour (--tone)
    fills the rest, so the text never covers the face. On small screens the text sits under it. */
 .hero { position: relative; isolation: isolate; overflow: clip; margin-top: var(--nav); display: flex; align-items: center; background: var(--tone, #C2C2BC); color: var(--paper); }
