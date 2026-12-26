@@ -173,6 +173,7 @@
       one('.quiet', w).addEventListener('click', function () { disarm(); put(tab, 'music', 'off'); w.close(); });
       w.addEventListener('close', function () { put(tab, 'welcomed', '1'); w.remove(); });
       w.showModal();
+      w.focus();
     }
     /* a pause lasts while moving between pages; opening or refreshing the site starts the music again */
     var visit = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
