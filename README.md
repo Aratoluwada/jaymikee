@@ -17,7 +17,7 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 **Visitor statistics.** The Sabilytics script is in the `<head>` of every page. Its `data-domain` must match the live address.
 
-**Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Compress songs to about 96 kbps first. Music starts as the site opens where the browser allows it. Otherwise a welcome screen appears once per visit, and tapping Enter starts it.
+**Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Compress songs to about 96 kbps first. Music starts as the site opens where the browser allows it. Otherwise it starts at the first tap, click or key press.
 
 **Add or replace an album cover.** Save a square JPG (640 x 640 or larger) in `img/covers/`. If a cover file is missing, a gold sleeve with the album title shows instead.
 
