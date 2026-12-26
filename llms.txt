@@ -1,0 +1,12 @@
+# JayMikee (demo website)
+
+> Demo website for JayMikee (Joshua Mike-Bamiloye), a Nigerian gospel artist, producer and filmmaker. This is not his official site.
+
+## Pages
+
+- [Home](https://jaymikee.vercel.app/): new album, albums, videos and photos
+- [About](https://jaymikee.vercel.app/about.html): biography and timeline
+- [Discography](https://jaymikee.vercel.app/discography.html): albums and soundtracks with listening links
+- [Videos](https://jaymikee.vercel.app/videos.html): music videos and live sessions
+- [Gallery](https://jaymikee.vercel.app/gallery.html): photos
+- [Booking](https://jaymikee.vercel.app/booking.html): enquiry form

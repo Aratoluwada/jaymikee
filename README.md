@@ -15,6 +15,8 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 **Turn on the booking form.** Put the address in `bookingEmail` in `js/config.js`. Send one test enquiry, then click Activate in the email FormSubmit sends to that address. Until then, the form copies the enquiry for the visitor to send on Instagram.
 
+**Turn on visitor statistics.** Add the site in Sabilytics, copy its site ID, and paste it into `analytics.siteId` in `js/config.js`.
+
 **Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Compress songs to about 96 kbps first. Music starts as the site opens where the browser allows it. Otherwise a welcome screen appears once per visit, and tapping Enter starts it.
 
 **Add or replace an album cover.** Save a square JPG (640 x 640 or larger) in `img/covers/`. If a cover file is missing, a gold sleeve with the album title shows instead.
@@ -23,7 +25,7 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 **Add a video.** Copy a line in the `vids` list and change the YouTube ID in the three places it appears.
 
-**Use a custom domain.** Replace `https://jaymikee.vercel.app` in the HTML files, `sitemap.xml` and `robots.txt`.
+**Use a custom domain.** Replace `https://jaymikee.vercel.app` in the HTML files, `js/config.js`, `sitemap.xml`, `robots.txt` and `llms.txt`.
 
 ## Confirm before launch
 
