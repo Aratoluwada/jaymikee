@@ -9,4 +9,5 @@
 - [Discography](https://jaymikee.vercel.app/discography.html): albums and soundtracks with listening links
 - [Videos](https://jaymikee.vercel.app/videos.html): music videos and live sessions
 - [Gallery](https://jaymikee.vercel.app/gallery.html): photos
+- [Events](https://jaymikee.vercel.app/events.html): Executive Masterclass in sound design and film scoring, 21 to 23 January 2027
 - [Booking](https://jaymikee.vercel.app/booking.html): enquiry form

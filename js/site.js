@@ -256,6 +256,48 @@
     }, { rootMargin: '80px' }).observe(scene);
   }
 
+  /* Events: notices switch by themselves once the date has passed */
+  var now = Date.now(), day = function (v) { return new Date(v + 'T00:00:00+01:00').getTime(); };
+  all('[data-until]').forEach(function (el) { if (now >= day(el.dataset.until)) el.hidden = true; });
+  all('[data-from]').forEach(function (el) { if (now >= day(el.dataset.from)) el.hidden = false; });
+
+  /* Masterclass form: a preview. It checks the answers and sends nothing. */
+  var reg = one('#masterclass');
+  if (reg) {
+    var val = function (k) { var el = reg.elements[k]; return (el.value || '').trim(); };
+    var tests = {
+      name: function () { return val('name') ? '' : 'Enter your name.'; },
+      email: function () { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email')) ? '' : 'Enter an email address like name@example.com.'; },
+      'class': function () { return val('class') ? '' : 'Choose the physical or virtual class.'; },
+      pay: function () { return val('pay') ? '' : 'Choose how you will pay.'; },
+      proof: function () {
+        var f = reg.elements.proof.files[0];
+        return !f ? 'Choose a photo or PDF of your payment.' : f.size > 10485760 ? 'This file is over 10 MB. Choose a smaller one.' : !/^image\/|pdf$/.test(f.type) ? 'Choose an image or a PDF.' : '';
+      }
+    };
+    var test = function (k) {
+      var m = tests[k](), slot = d.getElementById('e-' + k);
+      slot.textContent = m;
+      slot.closest('.field').classList.toggle('bad', !!m);
+      all('[name="' + k + '"]', reg).forEach(function (el) { el.setAttribute('aria-invalid', String(!!m)); });
+      return !m;
+    };
+    reg.addEventListener('input', function (e) { if (tests[e.target.name] && e.target.closest('.bad')) test(e.target.name); });
+    reg.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var wrong = Object.keys(tests).filter(function (k) { return !test(k); }), out2 = one('.status', reg);
+      if (wrong.length) { out2.className = 'full status no'; out2.textContent = 'Fix the highlighted fields, then try again.'; one('[name="' + wrong[0] + '"]', reg).focus(); return; }
+      out2.className = 'full status ok';
+      out2.textContent = 'Your details look complete, but nothing was sent and you are not registered yet. ';
+      var go = d.createElement('a');
+      go.href = one('.notice a').href; go.target = '_blank'; go.rel = 'noopener'; go.textContent = 'Register on the Google Form';
+      out2.appendChild(go);
+    });
+    all('[data-class]').forEach(function (a) {
+      a.addEventListener('click', function () { one('[name="class"][value="' + a.dataset.class + '"]', reg).checked = true; if (one('#g-class').classList.contains('bad')) test('class'); });
+    });
+  }
+
   /* 3D record: Three.js loads only when the record is close to the screen */
   var rec = one('.record');
   if (rec && 'IntersectionObserver' in window) {

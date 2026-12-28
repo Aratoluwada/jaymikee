@@ -2,7 +2,7 @@
 
 Website for gospel artist JayMikee. Plain HTML, CSS and JavaScript with no build step. Vercel serves the folder as it is.
 
-- `index.html`, `about.html`, `discography.html`, `videos.html`, `gallery.html`, `booking.html`, `privacy.html`, `terms.html`, `404.html`
+- `index.html`, `about.html`, `discography.html`, `videos.html`, `gallery.html`, `events.html`, `booking.html`, `privacy.html`, `terms.html`, `404.html`
 - `css/site.css`: styles for every page (colours and fonts are at the top)
 - `js/site.js`: menu, photo rows, videos, booking form, 3D record
 - `js/config.js`: booking email
@@ -16,6 +16,8 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 **Turn on the booking form.** Put the address in `bookingEmail` in `js/config.js`. Send one test enquiry, then click Activate in the email FormSubmit sends to that address. Until then, the form copies the enquiry for the visitor to send on Instagram.
 
 **Visitor statistics.** The Sabilytics script is in the `<head>` of every page. Its `data-domain` must match the live address.
+
+**Masterclass form.** The form on `events.html` is a preview that sends nothing. People register on the Google Form. The home page notice and the register buttons in the hero hide themselves on 24 January 2027 (`data-until`).
 
 **Change the background music.** Put an MP3 in `audio/` and add a line to the `music` list in `js/config.js`. Songs play one after the other and loop. Compress songs to about 96 kbps first. Music starts as the site opens where the browser allows it. Otherwise it starts at the first tap, click or key press.
 
