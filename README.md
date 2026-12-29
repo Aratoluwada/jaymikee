@@ -37,4 +37,4 @@ Preview with `python3 -m http.server`, then open http://localhost:8000. YouTube 
 
 ## Licences
 
-Bricolage Grotesque, Instrument Sans and Kaushan Script: SIL Open Font License. Three.js: MIT. Brand icons: Simple Icons (CC0).
+Bricolage Grotesque and Instrument Sans: SIL Open Font License. Three.js: MIT. Brand icons: Simple Icons (CC0).
